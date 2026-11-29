@@ -46,6 +46,7 @@
             50% { transform: translateY(-15px); }
         }
     </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="bg-gray-50 text-gray-900 dark:bg-fede-black dark:text-white transition-colors duration-300 antialiased flex flex-col min-h-screen overflow-x-hidden">
@@ -55,7 +56,7 @@
             <div class="flex items-center justify-between h-16 md:h-20">
                 
                 <a href="index.html" class="flex items-center gap-2 group">
-                    <img src="assets/logo.jpg" alt="Codazc Logo" width="36" height="36" class="rounded-lg shadow-md group-hover:opacity-80 transition-opacity" onerror="this.src='logo.jpg'"/>
+                    <img src="assets/logo.jpg" alt="Codazc Logo" width="36" height="36" class="rounded-lg shadow-md group-hover:opacity-80 transition-opacity" onerror="this.onerror=null;this.src='assets/fede ai logo.jpg'"/>
                     <span class="text-xl font-bold text-slate-900 dark:text-white">Codazc</span>
                 </a>
 
@@ -94,12 +95,32 @@
 
 </nav>
                 <div class="hidden lg:flex items-center gap-5">
-                    <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 hover:text-fede-neon transition-all hover:rotate-12 p-1">
+                    <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 hover:text-fede-neon transition-all hover:rotate-12 p-1" aria-label="Toggle theme">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="block dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
                     </button>
-                    <a href="login.html" class="px-5 py-2.5 rounded-full bg-blue-600 dark:bg-white text-white dark:text-black hover:bg-blue-700 transition-all font-bold shadow-md text-sm">Login</a>
+                    <a href="login.html" id="nav-auth-link" class="px-5 py-2.5 rounded-full bg-blue-600 dark:bg-white text-white dark:text-black hover:bg-blue-700 dark:hover:bg-fede-neon transition-all font-bold shadow-md text-sm">Login</a>
                 </div>
+
+                <div class="lg:hidden flex items-center gap-3">
+                    <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 p-2 rounded-lg" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="block dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 text-slate-900 dark:text-white rounded-lg" aria-label="Open navigation menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden lg:hidden mt-3 p-4 rounded-2xl bg-white/95 dark:bg-[#111111]/95 backdrop-blur-md border border-gray-200/60 dark:border-white/10 shadow-xl space-y-2">
+                <a href="index.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Home</a>
+                <a href="explore.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Explore</a>
+                <a href="courses.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Courses</a>
+                <a href="workspace.html" class="block px-4 py-2 rounded-xl text-sm font-semibold text-blue-600 dark:text-fede-neon bg-blue-50 dark:bg-white/5">Workspace</a>
+                <a href="events.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Events</a>
+                <a href="dashboard.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Dashboard</a>
+                <a href="login.html" id="mobile-auth-link" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-center bg-blue-600 dark:bg-fede-neon text-white dark:text-black">Login</a>
             </div>
         </div>
     </header>
@@ -144,7 +165,7 @@
                         </div>
                         <h3 class="text-xl font-bold mb-2">HTML CSS</h3>
                         <p class="text-xs text-gray-500 mb-8">Topics: Semantic HTML, Selectors, Styling, Box Model, Layouts.</p>
-                        <button onclick="openAuthModal()" class="flex items-center gap-2 font-bold text-sm group-hover:text-blue-600 dark:group-hover:text-fede-neon transition-colors">
+                        <button type="button" onclick="practiceTopic('HTML & CSS Box Model and Flexbox')" class="flex items-center gap-2 font-bold text-sm group-hover:text-blue-600 dark:group-hover:text-fede-neon transition-colors">
                             Practice Now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </button>
                     </div>
@@ -157,7 +178,7 @@
                         </div>
                         <h3 class="text-xl font-bold mb-2">React/Redux</h3>
                         <p class="text-xs text-gray-500 mb-8">Topics: Hooks, State Management, APIs, Virtual DOM, Components.</p>
-                        <button onclick="openAuthModal()" class="flex items-center gap-2 font-bold text-sm group-hover:text-emerald-500 transition-colors">
+                        <button type="button" onclick="practiceTopic('React Hooks and State Management')" class="flex items-center gap-2 font-bold text-sm group-hover:text-emerald-500 transition-colors">
                             Practice Now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </button>
                     </div>
@@ -170,7 +191,7 @@
                         </div>
                         <h3 class="text-xl font-bold mb-2">JavaScript</h3>
                         <p class="text-xs text-gray-500 mb-8">Topics: Closures, Event Loop, Prototypes, Async/Await.</p>
-                        <button onclick="openAuthModal()" class="flex items-center gap-2 font-bold text-sm group-hover:text-amber-500 transition-colors">
+                        <button type="button" onclick="practiceTopic('JavaScript Closures and Event Loop')" class="flex items-center gap-2 font-bold text-sm group-hover:text-amber-500 transition-colors">
                             Practice Now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </button>
                     </div>
@@ -183,11 +204,68 @@
                         </div>
                         <h3 class="text-xl font-bold mb-2">Node.js</h3>
                         <p class="text-xs text-gray-500 mb-8">Topics: Middleware, Express, MongoDB, Streams, Buffers.</p>
-                        <button onclick="openAuthModal()" class="flex items-center gap-2 font-bold text-sm group-hover:text-fuchsia-500 transition-colors">
+                        <button type="button" onclick="practiceTopic('Node.js Middleware and Async Streams')" class="flex items-center gap-2 font-bold text-sm group-hover:text-fuchsia-500 transition-colors">
                             Practice Now <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </button>
                     </div>
 
+                </div>
+            </div>
+
+            <!-- Fede AI Mentor Chat Interface -->
+            <div id="fede-chat" class="mt-14 bg-white dark:bg-[#0F0F15] border border-gray-100 dark:border-white/5 rounded-[2rem] shadow-sm overflow-hidden">
+                <div class="px-6 sm:px-8 py-5 border-b border-gray-100 dark:border-white/5 flex flex-wrap items-center justify-between gap-4 bg-gray-50/70 dark:bg-white/[0.02]">
+                    <div class="flex items-center gap-3.5">
+                        <img src="assets/fede ai logo.jpg" alt="Fede AI" class="w-11 h-11 rounded-2xl object-cover border border-gray-200 dark:border-white/10 shadow-sm" onerror="this.onerror=null;this.src='assets/logo.jpg'">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-black text-base sm:text-lg text-gray-900 dark:text-white tracking-tight">Fede AI Logic Mentor</h3>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-600 dark:bg-fede-neon/10 dark:text-fede-neon border border-blue-200/60 dark:border-fede-neon/20">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-fede-neon animate-pulse"></span>
+                                    Live Mentor
+                                </span>
+                            </div>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Ask coding, CS, logic, or design questions — Concept, Real-World Example &amp; Quick Summary.</p>
+                        </div>
+                    </div>
+                    <button type="button" id="fede-clear-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 transition-colors">
+                        Clear Chat
+                    </button>
+                </div>
+
+                <!-- Message History -->
+                <div id="fede-chat-messages" class="p-6 sm:p-8 h-[380px] overflow-y-auto space-y-4 bg-gray-50/40 dark:bg-fede-black/40 scroll-smooth">
+                    <div class="flex items-start gap-3 max-w-3xl">
+                        <img src="assets/fede ai logo.jpg" alt="Fede" class="w-8 h-8 rounded-xl object-cover shrink-0 mt-0.5 border border-gray-200 dark:border-white/10" onerror="this.onerror=null;this.src='assets/logo.jpg'">
+                        <div class="bg-white dark:bg-[#14141c] border border-gray-100 dark:border-white/10 rounded-2xl rounded-tl-sm px-5 py-4 text-sm text-gray-700 dark:text-gray-200 shadow-sm leading-relaxed space-y-2">
+                            <p>Hey! I'm <strong>Fede</strong>, your Codazc AI logic mentor.</p>
+                            <p>Ask me any programming, computer science, or design question below — or click a quick prompt or <strong>Practice Now</strong> card above to get started.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick-Prompt Chips & Input Bar -->
+                <div class="px-6 sm:px-8 py-4 border-t border-gray-100 dark:border-white/5 bg-white dark:bg-[#0F0F15] space-y-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mr-1">Quick Prompts:</span>
+                        <button type="button" class="fede-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 hover:bg-blue-600 hover:text-white dark:bg-white/5 dark:hover:bg-fede-neon dark:hover:text-black text-gray-700 dark:text-gray-300 border border-gray-200/70 dark:border-white/10 transition-all" data-prompt="Explain with Example">
+                            Explain with Example
+                        </button>
+                        <button type="button" class="fede-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 hover:bg-blue-600 hover:text-white dark:bg-white/5 dark:hover:bg-fede-neon dark:hover:text-black text-gray-700 dark:text-gray-300 border border-gray-200/70 dark:border-white/10 transition-all" data-prompt="Summarize">
+                            Summarize
+                        </button>
+                        <button type="button" class="fede-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 hover:bg-blue-600 hover:text-white dark:bg-white/5 dark:hover:bg-fede-neon dark:hover:text-black text-gray-700 dark:text-gray-300 border border-gray-200/70 dark:border-white/10 transition-all" data-prompt="Quiz Me">
+                            Quiz Me
+                        </button>
+                    </div>
+
+                    <form id="fede-chat-form" class="flex items-center gap-3">
+                        <input id="fede-chat-input" type="text" autocomplete="off" placeholder="Ask Fede about closures, recursion, SQL joins, system design..." class="flex-1 bg-gray-50 dark:bg-fede-black border border-gray-200 dark:border-white/10 rounded-2xl px-4 py-3.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:focus:ring-fede-neon/50 focus:border-blue-500 dark:focus:border-fede-neon transition-all">
+                        <button type="submit" id="fede-send-btn" class="px-6 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 dark:bg-fede-neon dark:hover:bg-[#b8e600] text-white dark:text-black font-black text-xs uppercase tracking-widest transition-all shadow-md shrink-0 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <span>Send</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                        </button>
+                    </form>
                 </div>
             </div>
         </section>
@@ -207,7 +285,7 @@
 
                 <div class="relative z-10 pt-16 pb-12 flex items-center justify-center">
                     
-                    <img src="assets/psyduck.jpg" alt="Confused Debugging" class="absolute left-0 md:left-4 lg:left-12 top-8 w-24 md:w-32 lg:w-40 rounded-2xl shadow-xl transform -rotate-12 float-icon-delayed hidden md:block opacity-90 hover:opacity-100 pointer-events-none" onerror="this.src='psyduck.jpg'">
+                    <img src="assets/psyduck.jpg" alt="Confused Debugging" class="absolute left-0 md:left-4 lg:left-12 top-8 w-24 md:w-32 lg:w-40 rounded-2xl shadow-xl transform -rotate-12 float-icon-delayed hidden md:block opacity-90 hover:opacity-100 pointer-events-none" onerror="this.style.display='none'">
 
                     <div class="text-center max-w-2xl px-4">
                         <h2 class="text-5xl md:text-7xl font-black italic tracking-tighter uppercase mb-4 text-white">The Games Grid</h2>
@@ -215,7 +293,7 @@
                         <p class="text-xs text-fede-neon font-bold mt-4 tracking-widest uppercase">*(Because reading documentation hurts)*</p>
                     </div>
 
-                    <img src="assets/slay.png" alt="Everything is fine" class="absolute right-0 md:right-4 lg:right-12 top-12 w-24 md:w-32 lg:w-40 drop-shadow-2xl transform rotate-12 float-icon hidden md:block opacity-90 hover:opacity-100 pointer-events-none" onerror="this.src='slay.png'">
+                    <img src="assets/slay.png" alt="Everything is fine" class="absolute right-0 md:right-4 lg:right-12 top-12 w-24 md:w-32 lg:w-40 drop-shadow-2xl transform rotate-12 float-icon hidden md:block opacity-90 hover:opacity-100 pointer-events-none" onerror="this.style.display='none'">
 
                 </div>
 
@@ -225,70 +303,70 @@
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">🐢</div>
                         <h4 class="font-bold text-sm mb-1 text-white">Tortoise Water</h4>
                         <p class="text-[10px] text-gray-500 mb-4">Learn basic step-logic.</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <button type="button" onclick="openActivityPreview('Tortoise Water', 'Logic Game', 'Step-by-step control flow: move(2), turnRight(), move(3)')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                     <div class="bg-fede-black border border-white/5 p-6 rounded-3xl hover:border-fede-neon transition-all group">
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">⛵</div>
                         <h4 class="font-bold text-sm mb-1 text-white">Boat to Shore</h4>
                         <p class="text-[10px] text-gray-500 mb-4">Master while-loops.</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <button type="button" onclick="openActivityPreview('Boat to Shore', 'Logic Game', 'while (!atShore) { rowForward(); checkWind(); }')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                     <div class="bg-fede-black border border-white/5 p-6 rounded-3xl hover:border-fede-neon transition-all group">
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">🐭</div>
-                        <h4 class="font-bold text-sm mb-1 text-white">Mouse & Laddoo</h4>
+                        <h4 class="font-bold text-sm mb-1 text-white">Mouse &amp; Laddoo</h4>
                         <p class="text-[10px] text-gray-500 mb-4">Visual Array indexing.</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <button type="button" onclick="openActivityPreview('Mouse & Laddoo', 'Logic Game', 'const path = [0, 1, 1, 0, 2]; // Find index of 2')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                     <div class="bg-fede-black border border-white/5 p-6 rounded-3xl hover:border-fede-neon transition-all group">
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">🦆</div>
                         <h4 class="font-bold text-sm mb-1 text-white">Duck Duck Go!</h4>
                         <p class="text-[10px] text-gray-500 mb-4">Conditional pathfinding.</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <button type="button" onclick="openActivityPreview('Duck Duck Go!', 'Logic Game', 'if (obstacleAhead) turnLeft(); else swimForward();')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                     <div class="bg-fede-black border border-white/5 p-6 rounded-3xl hover:border-fede-neon transition-all group">
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">🐍</div>
                         <h4 class="font-bold text-sm mb-1 text-white">Syntax Snake</h4>
                         <p class="text-[10px] text-gray-500 mb-4">Python syntax matching.</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <button type="button" onclick="openActivityPreview('Syntax Snake', 'Logic Game', 'for idx, token in enumerate(tokens): print(idx, token)')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                     <div class="bg-fede-black border border-white/5 p-6 rounded-3xl hover:border-fede-neon transition-all group">
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">🌋</div>
                         <h4 class="font-bold text-sm mb-1 text-white">Variable Volcano</h4>
                         <p class="text-[10px] text-gray-500 mb-4">Scope and hoisting.</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <button type="button" onclick="openActivityPreview('Variable Volcano', 'Logic Game', 'let heat = 10; { const heat = 99; } // Block vs Function scope')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                     <div class="bg-fede-black border border-white/5 p-6 rounded-3xl hover:border-fede-neon transition-all group">
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">🏰</div>
                         <h4 class="font-bold text-sm mb-1 text-white">Class Castle</h4>
                         <p class="text-[10px] text-gray-500 mb-4">Java Inheritance puzzles.</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <button type="button" onclick="openActivityPreview('Class Castle', 'Logic Game', 'class Knight extends Guard { @Override void defend() {} }')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                     <div class="bg-fede-black border border-white/5 p-6 rounded-3xl hover:border-fede-neon transition-all group">
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">🔍</div>
                         <h4 class="font-bold text-sm mb-1 text-white">Query Quest</h4>
-                        <p class="text-[10px] text-gray-500 mb-4">Drag & drop SQL JOINs.</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <p class="text-[10px] text-gray-500 mb-4">Drag &amp; drop SQL JOINs.</p>
+                        <button type="button" onclick="openActivityPreview('Query Quest', 'Logic Game', 'SELECT u.name, COUNT(o.id) FROM users u LEFT JOIN orders o ON u.id = o.user_id GROUP BY u.name;')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                     <div class="bg-fede-black border border-white/5 p-6 rounded-3xl hover:border-fede-neon transition-all group">
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">🌊</div>
                         <h4 class="font-bold text-sm mb-1 text-white">Recursion River</h4>
                         <p class="text-[10px] text-gray-500 mb-4">Solve stack overflow!</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <button type="button" onclick="openActivityPreview('Recursion River', 'Logic Game', 'function sumDown(n) { if (n <= 0) return 0; return n + sumDown(n - 1); }')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                     <div class="bg-fede-black border border-white/5 p-6 rounded-3xl hover:border-fede-neon transition-all group">
                         <div class="w-12 h-12 bg-fede-neon/10 rounded-xl flex items-center justify-center text-fede-neon mb-4 group-hover:scale-110 transition-transform">💀</div>
                         <h4 class="font-bold text-sm mb-1 text-white">Debug Dungeon</h4>
                         <p class="text-[10px] text-gray-500 mb-4">Find the bug in 60s.</p>
-                        <button onclick="openAuthModal()" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Sign In to Play</button>
+                        <button type="button" onclick="openActivityPreview('Debug Dungeon', 'Logic Game', 'for (let i = 0; i <= arr.length; i++) { total += arr[i]; } // Fix off-by-one')" class="w-full py-2 bg-white/5 hover:bg-fede-neon hover:text-black text-white rounded-lg text-[10px] font-black uppercase transition-all">Launch Challenge</button>
                     </div>
 
                 </div>
@@ -302,12 +380,12 @@
                     <div>
                         <h2 class="text-4xl font-black mb-2 flex items-center gap-4 text-gray-900 dark:text-white">
                             Online Compilers 
-                            <img src="assets/esc.png" alt="Escape Key" class="w-12 h-12 md:w-16 md:h-16 float-icon-delayed opacity-90 drop-shadow-xl pointer-events-none" onerror="this.src='esc.png'">
+                            <img src="assets/esc.png" alt="Escape Key" class="w-12 h-12 md:w-16 md:h-16 float-icon-delayed opacity-90 drop-shadow-xl pointer-events-none" onerror="this.style.display='none'">
                         </h2>
                         <p class="text-gray-500">20+ Compilers | Pro IDE | Free to Use</p>
                     </div>
                 </div>
-                <button onclick="openAuthModal()" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 transition-all shrink-0">
+                <button type="button" onclick="openActivityPreview('Custom Sandbox Compiler', 'Cloud Sandbox', 'console.log(\"Codazc Sandbox Ready!\");')" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 transition-all shrink-0">
                     + Create New Compiler
                 </button>
             </div>
@@ -320,7 +398,7 @@
                     </div>
                     <div class="flex justify-between items-center">
                         <h4 class="font-bold text-gray-900 dark:text-white">Java Compiler</h4>
-                        <button onclick="openAuthModal()" class="text-blue-600 dark:text-fede-neon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                        <button type="button" onclick="openActivityPreview('Java Compiler', 'Online IDE', 'public class HelloWorld {\n  public static void main(String[] args) {\n    System.out.println(\"Hello, Codazc!\");\n  }\n}')" class="text-blue-600 dark:text-fede-neon" aria-label="Open Java Compiler"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                     </div>
                 </div>
 
@@ -330,7 +408,7 @@
                     </div>
                     <div class="flex justify-between items-center">
                         <h4 class="font-bold text-gray-900 dark:text-white">React JS Editor</h4>
-                        <button onclick="openAuthModal()" class="text-emerald-500"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                        <button type="button" onclick="openActivityPreview('React JS Editor', 'Online IDE', 'export default function App() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n}')" class="text-emerald-500" aria-label="Open React JS Editor"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                     </div>
                 </div>
 
@@ -340,7 +418,7 @@
                     </div>
                     <div class="flex justify-between items-center">
                         <h4 class="font-bold text-gray-900 dark:text-white">Node JS Compiler</h4>
-                        <button onclick="openAuthModal()" class="text-amber-500"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                        <button type="button" onclick="openActivityPreview('Node JS Compiler', 'Online IDE', 'import http from \"node:http\";\nhttp.createServer((req, res) => res.end(\"Codazc API\")).listen(3000);')" class="text-amber-500" aria-label="Open Node JS Compiler"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
                     </div>
                 </div>
 
@@ -355,9 +433,9 @@
                     <div class="w-20 h-20 bg-gray-50 dark:bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-gray-200 dark:border-white/10">
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gray-400"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                     </div>
-                    <h3 class="text-3xl font-black mb-4 text-gray-900 dark:text-white">Log in to save your compilers</h3>
-                    <p class="text-gray-500 mb-10">Sign in to sync your playgrounds across devices and keep track of your pro-grade architecture projects.</p>
-                    <a href="login.html" class="px-10 py-4 bg-gray-900 hover:bg-black text-white dark:bg-white dark:hover:bg-fede-neon dark:text-black font-black rounded-2xl transition-all uppercase tracking-widest text-xs shadow-xl inline-block">
+                    <h3 id="playground-sync-title" class="text-3xl font-black mb-4 text-gray-900 dark:text-white">Log in to save your compilers</h3>
+                    <p id="playground-sync-desc" class="text-gray-500 mb-10">Sign in to sync your playgrounds across devices and keep track of your pro-grade architecture projects.</p>
+                    <a id="playground-sync-cta" href="login.html" class="px-10 py-4 bg-gray-900 hover:bg-black text-white dark:bg-white dark:hover:bg-fede-neon dark:text-black font-black rounded-2xl transition-all uppercase tracking-widest text-xs shadow-xl inline-block">
                         Log In Now
                     </a>
                 </div>
@@ -370,7 +448,7 @@
     <footer class="py-10 bg-white dark:bg-fede-black border-t border-gray-200 dark:border-white/5 mt-auto">
         <div class="container mx-auto px-4 text-center">
             <div class="flex items-center justify-center gap-2 mb-4">
-                <img src="assets/logo.jpg" alt="Codazc Logo" width="28" height="28" class="rounded-lg shadow-sm" onerror="this.src='logo.jpg'" />
+                <img src="assets/logo.jpg" alt="Codazc Logo" width="28" height="28" class="rounded-lg shadow-sm" onerror="this.onerror=null;this.src='assets/fede ai logo.jpg'" />
                 <span class="text-lg font-bold text-gray-900 dark:text-white">Codazc</span>
             </div>
             <div class="text-xs text-gray-500">
@@ -378,6 +456,27 @@
             </div>
         </div>
     </footer>
+
+    <!-- Interactive Game / Compiler Preview Modal -->
+    <div id="workspacePreviewModal" class="fixed inset-0 bg-black/70 z-[2000] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-md">
+        <div class="bg-white dark:bg-fede-dark rounded-[2.5rem] p-8 max-w-lg w-full mx-4 transform scale-95 transition-transform duration-300 border border-gray-100 dark:border-white/10 shadow-2xl" id="workspacePreviewCard">
+            <div class="flex items-center justify-between mb-4">
+                <span id="previewBadge" class="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-blue-50 text-blue-600 dark:bg-fede-neon/10 dark:text-fede-neon">Challenge</span>
+                <button type="button" onclick="closeActivityPreview()" class="text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm font-bold">Close</button>
+            </div>
+            <h3 id="previewTitle" class="text-2xl font-black text-gray-900 dark:text-white mb-2">Challenge Title</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Starter logic snippet — ask Fede AI to walk through it step-by-step or generate a harder variation.</p>
+            <pre id="previewSnippet" class="bg-gray-950 text-fede-neon text-xs font-mono p-4 rounded-2xl overflow-x-auto border border-white/10 mb-6 whitespace-pre-wrap"></pre>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="previewAskFedeBtn" class="flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 dark:bg-fede-neon dark:hover:bg-[#b8e600] text-white dark:text-black rounded-2xl font-black uppercase tracking-widest text-xs transition-all">
+                    Explain with Fede AI
+                </button>
+                <a href="dashboard.html" class="py-3.5 px-5 text-center rounded-2xl border border-gray-200 dark:border-white/10 text-xs font-bold text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5 transition-all">
+                    Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
 
     <div id="authModal" class="fixed inset-0 bg-black/70 z-[2000] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-md">
         <div class="bg-white dark:bg-fede-dark rounded-[3rem] p-10 max-w-md w-full mx-4 text-center transform scale-90 transition-transform duration-300 border border-gray-100 dark:border-white/5 shadow-2xl" id="authModalCard">
@@ -390,14 +489,15 @@
             </p>
             <div class="flex flex-col gap-3">
                 <a href="login.html" class="w-full py-4 bg-blue-600 hover:bg-blue-700 dark:bg-white dark:hover:bg-fede-neon dark:text-black text-white rounded-2xl font-black uppercase tracking-widest text-xs transition-all">Sign In / Join Now</a>
-                <button onclick="closeAuthModal()" class="w-full py-4 text-gray-500 hover:text-gray-900 dark:hover:text-white font-bold transition-all text-xs">Dismiss</button>
+                <button type="button" onclick="closeAuthModal()" class="w-full py-4 text-gray-500 hover:text-gray-900 dark:hover:text-white font-bold transition-all text-xs">Dismiss</button>
             </div>
         </div>
     </div>
 
+    <script src="main.js"></script>
     <script>
         // ----------------------------------------------------
-        // DARK MODE TOGGLE
+        // DARK MODE TOGGLE & MOBILE MENU
         // ----------------------------------------------------
         const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
         const htmlElement = document.documentElement;
@@ -413,8 +513,42 @@
             });
         });
 
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Sync auth state in header & playground card
+        if (window.CodazcState) {
+            const currentUser = window.CodazcState.getUser();
+            if (currentUser) {
+                const navAuth = document.getElementById('nav-auth-link');
+                const mobileAuth = document.getElementById('mobile-auth-link');
+                if (navAuth) {
+                    navAuth.textContent = 'Dashboard';
+                    navAuth.href = 'dashboard.html';
+                }
+                if (mobileAuth) {
+                    mobileAuth.textContent = 'Dashboard';
+                    mobileAuth.href = 'dashboard.html';
+                }
+                const syncTitle = document.getElementById('playground-sync-title');
+                const syncDesc = document.getElementById('playground-sync-desc');
+                const syncCta = document.getElementById('playground-sync-cta');
+                if (syncTitle) syncTitle.textContent = `Synced for ${currentUser.name}`;
+                if (syncDesc) syncDesc.textContent = 'Your workspace progress and Fede AI mentor sessions are synced locally to your Codazc profile.';
+                if (syncCta) {
+                    syncCta.textContent = 'Open Dashboard';
+                    syncCta.href = 'dashboard.html';
+                }
+            }
+        }
+
         // ----------------------------------------------------
-        // AUTH MODAL FUNCTIONS (Gating the Content)
+        // AUTH & PREVIEW MODALS
         // ----------------------------------------------------
         const authModal = document.getElementById('authModal');
         const authModalCard = document.getElementById('authModalCard');
@@ -430,6 +564,333 @@
             authModalCard.classList.remove('scale-100');
             authModalCard.classList.add('scale-90');
         }
+
+        if (authModal) {
+            authModal.addEventListener('click', (e) => {
+                if (e.target === authModal) closeAuthModal();
+            });
+        }
+
+        const previewModal = document.getElementById('workspacePreviewModal');
+        const previewCard = document.getElementById('workspacePreviewCard');
+        let activePreviewTopic = '';
+
+        function openActivityPreview(title, kind, snippet) {
+            activePreviewTopic = title;
+            document.getElementById('previewBadge').textContent = kind;
+            document.getElementById('previewTitle').textContent = title;
+            document.getElementById('previewSnippet').textContent = snippet;
+            previewModal.classList.remove('opacity-0', 'pointer-events-none');
+            previewCard.classList.remove('scale-95');
+            previewCard.classList.add('scale-100');
+        }
+
+        function closeActivityPreview() {
+            previewModal.classList.add('opacity-0', 'pointer-events-none');
+            previewCard.classList.remove('scale-100');
+            previewCard.classList.add('scale-95');
+        }
+
+        if (previewModal) {
+            previewModal.addEventListener('click', (e) => {
+                if (e.target === previewModal) closeActivityPreview();
+            });
+        }
+
+        document.getElementById('previewAskFedeBtn')?.addEventListener('click', () => {
+            const topic = activePreviewTopic || 'coding logic';
+            closeActivityPreview();
+            practiceTopic(topic);
+        });
+
+        // ----------------------------------------------------
+        // FEDE AI CHAT (POST http://127.0.0.1:8000/chat)
+        // ----------------------------------------------------
+        const FEDE_API_URL = 'http://127.0.0.1:8000/chat';
+        const chatForm = document.getElementById('fede-chat-form');
+        const chatInput = document.getElementById('fede-chat-input');
+        const sendBtn = document.getElementById('fede-send-btn');
+        const chatMessages = document.getElementById('fede-chat-messages');
+        const clearChatBtn = document.getElementById('fede-clear-btn');
+        const quickChips = document.querySelectorAll('.fede-chip');
+
+        let lastTopic = '';
+        let isSending = false;
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatInlineMarkdown(escapedLine) {
+            return escapedLine
+                .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-black/60 text-blue-600 dark:text-fede-neon font-mono text-xs">$1</code>')
+                .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-gray-900 dark:text-white">$1</strong>');
+        }
+
+        function formatFedeReply(rawText) {
+            const codeBlocks = [];
+            const withPlaceholders = String(rawText || '').replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+                const index = codeBlocks.length;
+                codeBlocks.push(
+                    `<pre class="my-2 p-3 rounded-xl bg-gray-950 text-fede-neon text-xs font-mono overflow-x-auto border border-white/10"><code>${escapeHtml(code.trim())}</code></pre>`
+                );
+                return `__CODE_BLOCK_${index}__`;
+            });
+
+            const lines = withPlaceholders.split(/\r?\n/);
+            let html = '';
+            let listType = null;
+
+            const closeList = () => {
+                if (listType) {
+                    html += `</${listType}>`;
+                    listType = null;
+                }
+            };
+
+            for (const rawLine of lines) {
+                const line = rawLine.trim();
+
+                if (!line) {
+                    closeList();
+                    continue;
+                }
+
+                const blockMatch = line.match(/^__CODE_BLOCK_(\d+)__$/);
+                if (blockMatch) {
+                    closeList();
+                    html += codeBlocks[Number(blockMatch[1])];
+                    continue;
+                }
+
+                if (/^[-*_]{3,}$/.test(line)) {
+                    closeList();
+                    html += '<hr class="border-gray-200 dark:border-white/10 my-2">';
+                    continue;
+                }
+
+                const headingMatch = line.match(/^#{1,4}\s+(.*)$/);
+                if (headingMatch) {
+                    closeList();
+                    html += `<h4 class="font-bold text-gray-900 dark:text-white pt-1">${formatInlineMarkdown(escapeHtml(headingMatch[1]))}</h4>`;
+                    continue;
+                }
+
+                const bulletMatch = line.match(/^[-*•]\s+(.*)$/);
+                if (bulletMatch) {
+                    if (listType !== 'ul') {
+                        closeList();
+                        html += '<ul class="list-disc pl-5 space-y-1 my-1.5">';
+                        listType = 'ul';
+                    }
+                    html += `<li>${formatInlineMarkdown(escapeHtml(bulletMatch[1]))}</li>`;
+                    continue;
+                }
+
+                const numMatch = line.match(/^\d+\.\s+(.*)$/);
+                if (numMatch) {
+                    if (listType !== 'ol') {
+                        closeList();
+                        html += '<ol class="list-decimal pl-5 space-y-1 my-1.5">';
+                        listType = 'ol';
+                    }
+                    html += `<li>${formatInlineMarkdown(escapeHtml(numMatch[1]))}</li>`;
+                    continue;
+                }
+
+                closeList();
+                html += `<p class="leading-relaxed">${formatInlineMarkdown(escapeHtml(line))}</p>`;
+            }
+
+            closeList();
+
+            return html || '<p>No response text received.</p>';
+        }
+
+        function scrollChatToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function appendUserMessage(text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex justify-end';
+            wrapper.innerHTML = `
+                <div class="max-w-[85%] sm:max-w-xl bg-blue-600 dark:bg-fede-neon text-white dark:text-black rounded-2xl rounded-tr-sm px-5 py-3.5 text-sm font-medium shadow-sm leading-relaxed">
+                    ${escapeHtml(text).replace(/\n/g, '<br>')}
+                </div>
+            `;
+            chatMessages.appendChild(wrapper);
+            scrollChatToBottom();
+        }
+
+        function appendLoadingBubble() {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex items-start gap-3 max-w-3xl';
+            wrapper.innerHTML = `
+                <img src="assets/fede ai logo.jpg" alt="Fede" class="w-8 h-8 rounded-xl object-cover shrink-0 mt-0.5 border border-gray-200 dark:border-white/10" onerror="this.onerror=null;this.src='assets/logo.jpg'">
+                <div class="bg-white dark:bg-[#14141c] border border-gray-100 dark:border-white/10 rounded-2xl rounded-tl-sm px-5 py-3.5 text-sm text-gray-500 dark:text-gray-400 shadow-sm flex items-center gap-2.5">
+                    <span class="inline-flex gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-fede-neon animate-bounce"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-fede-neon animate-bounce" style="animation-delay: 0.15s"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-fede-neon animate-bounce" style="animation-delay: 0.3s"></span>
+                    </span>
+                    <span class="font-medium">Fede is thinking...</span>
+                </div>
+            `;
+            chatMessages.appendChild(wrapper);
+            scrollChatToBottom();
+            return wrapper;
+        }
+
+        function replaceWithAssistantReply(loadingNode, replyText) {
+            loadingNode.innerHTML = `
+                <img src="assets/fede ai logo.jpg" alt="Fede" class="w-8 h-8 rounded-xl object-cover shrink-0 mt-0.5 border border-gray-200 dark:border-white/10" onerror="this.onerror=null;this.src='assets/logo.jpg'">
+                <div class="bg-white dark:bg-[#14141c] border border-gray-100 dark:border-white/10 rounded-2xl rounded-tl-sm px-5 py-4 text-sm text-gray-700 dark:text-gray-200 shadow-sm space-y-2 max-w-full overflow-hidden">
+                    ${formatFedeReply(replyText)}
+                </div>
+            `;
+            scrollChatToBottom();
+        }
+
+        function replaceWithErrorBubble(loadingNode, reason) {
+            loadingNode.innerHTML = `
+                <img src="assets/fede ai logo.jpg" alt="Fede" class="w-8 h-8 rounded-xl object-cover shrink-0 mt-0.5 border border-red-200 dark:border-red-500/30" onerror="this.onerror=null;this.src='assets/logo.jpg'">
+                <div class="bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 rounded-2xl rounded-tl-sm px-5 py-4 text-sm text-red-700 dark:text-red-300 shadow-sm space-y-1.5">
+                    <p class="font-bold">Fede couldn't connect right now.</p>
+                    <p class="text-xs leading-relaxed">${escapeHtml(reason)}</p>
+                    <p class="text-[11px] opacity-80">Make sure the local FastAPI backend is running on <code class="font-mono">http://127.0.0.1:8000</code>.</p>
+                </div>
+            `;
+            scrollChatToBottom();
+        }
+
+        async function sendFedeMessage(rawMessage) {
+            const userMessage = (rawMessage || '').trim();
+            if (!userMessage || isSending) return;
+
+            isSending = true;
+            lastTopic = userMessage;
+            chatInput.value = '';
+            sendBtn.disabled = true;
+
+            appendUserMessage(userMessage);
+            const loadingNode = appendLoadingBubble();
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+            try {
+                const response = await fetch(FEDE_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: userMessage }),
+                    signal: controller.signal
+                });
+
+                if (!response.ok) {
+                    let detail = `Backend returned status ${response.status}.`;
+                    try {
+                        const errData = await response.json();
+                        if (errData && errData.detail) detail = errData.detail;
+                    } catch {
+                        // Keep HTTP status detail
+                    }
+                    throw new Error(detail);
+                }
+
+                const data = await response.json();
+                if (!data || typeof data.reply !== 'string') {
+                    throw new Error('Unexpected response format from Fede backend.');
+                }
+
+                replaceWithAssistantReply(loadingNode, data.reply);
+                if (window.CodazcState) {
+                    window.CodazcState.addFedeHistory(userMessage, data.reply);
+                }
+            } catch (err) {
+                let friendlyMsg = err.message || 'An unexpected error occurred while contacting Fede.';
+                if (err.name === 'AbortError') {
+                    friendlyMsg = 'Request timed out after 20 seconds. Please try sending your prompt again.';
+                } else if (err.name === 'TypeError') {
+                    friendlyMsg = 'Unable to reach the FastAPI server at http://127.0.0.1:8000/chat.';
+                }
+                replaceWithErrorBubble(loadingNode, friendlyMsg);
+            } finally {
+                clearTimeout(timeoutId);
+                isSending = false;
+                sendBtn.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        function practiceTopic(topic) {
+            const chatSection = document.getElementById('fede-chat');
+            if (chatSection) {
+                chatSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            sendFedeMessage(`Teach me ${topic} for a tech interview and give me one practice question.`);
+        }
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendFedeMessage(chatInput.value);
+        });
+
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendFedeMessage(chatInput.value);
+            }
+        });
+
+        quickChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                const chipType = chip.dataset.prompt;
+                const typed = chatInput.value.trim();
+                const subject = typed || lastTopic || 'JavaScript closures and recursion';
+
+                if (chipType === 'Explain with Example') {
+                    sendFedeMessage(`Explain ${subject} with a clear real-world example.`);
+                } else if (chipType === 'Summarize') {
+                    sendFedeMessage(`Summarize ${subject} into concise key takeaways.`);
+                } else if (chipType === 'Quiz Me') {
+                    sendFedeMessage(`Quiz me with a short practice question on ${subject}.`);
+                } else {
+                    sendFedeMessage(`${chipType}: ${subject}`);
+                }
+            });
+        });
+
+        clearChatBtn?.addEventListener('click', () => {
+            lastTopic = '';
+            chatMessages.innerHTML = `
+                <div class="flex items-start gap-3 max-w-3xl">
+                    <img src="assets/fede ai logo.jpg" alt="Fede" class="w-8 h-8 rounded-xl object-cover shrink-0 mt-0.5 border border-gray-200 dark:border-white/10" onerror="this.onerror=null;this.src='assets/logo.jpg'">
+                    <div class="bg-white dark:bg-[#14141c] border border-gray-100 dark:border-white/10 rounded-2xl rounded-tl-sm px-5 py-4 text-sm text-gray-700 dark:text-gray-200 shadow-sm leading-relaxed space-y-2">
+                        <p>Chat cleared! Ask me any programming, CS, or design question to start fresh.</p>
+                    </div>
+                </div>
+            `;
+            chatInput.focus();
+        });
+
+        // Handle incoming ?q= prompt from Explore / Dashboard / Projects
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const initialQuery = params.get('q');
+            if (initialQuery && initialQuery.trim()) {
+                const chatSection = document.getElementById('fede-chat');
+                if (chatSection) {
+                    chatSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                sendFedeMessage(initialQuery.trim());
+            }
+        });
     </script>
 </body>
 </html>

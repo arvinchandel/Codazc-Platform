@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Codazc TradingView-Inspired Light Mode Palette & Accessibility Overrides
+   --------------------------------------------------------------------------
+   Easily adjust light-mode surfaces, borders, and contrast in one place.
+   Dark mode (html.dark) and intentional dark cards (.bg-fede-dark / .bg-fede-black)
+   remain completely unchanged.
+   ========================================================================== */
+
+:root {
+    --tv-canvas: #f0f3fa;           /* TradingView cool slate page canvas */
+    --tv-canvas-alt: #e8ecf4;       /* Subtle alternating section canvas */
+    --tv-surface: #ffffff;          /* Elevated card / modal / pill surface */
+    --tv-surface-subtle: #f8f9fd;   /* Inset containers, inputs, chat pane */
+    --tv-nav-glass: rgba(255, 255, 255, 0.88);
+    --tv-border: #e0e3eb;           /* Crisp 1px TradingView hairline */
+    --tv-border-strong: #d1d4dc;    /* Input & interactive control borders */
+    --tv-ink-primary: #131722;      /* High-contrast slate ink */
+    --tv-ink-secondary: #434651;    /* Body & nav link ink */
+    --tv-ink-muted: #6a6d78;        /* Captions & subtle labels */
+    --tv-accent: #2962ff;           /* TradingView blue focus/accent */
+    --tv-shadow: 0 2px 10px rgba(19, 23, 34, 0.05);
+}
+
+/* Light Mode Canvas & Surface Hierarchy (only when html does NOT have .dark) */
+html:not(.dark) body.bg-white,
+html:not(.dark) main.bg-white,
+html:not(.dark) body.bg-gray-50,
+html:not(.dark) body.bg-light-bg,
+html:not(.dark) body.bg-\[\#f8f9fa\],
+html:not(.dark) body.bg-\[\#fdfdfd\] {
+    background-color: var(--tv-canvas) !important;
+    color: var(--tv-ink-primary);
+}
+
+html:not(.dark) section.bg-\[\#fdfdfd\] {
+    background-color: var(--tv-canvas) !important;
+}
+
+html:not(.dark) section.bg-gray-50\/50 {
+    background-color: var(--tv-canvas-alt) !important;
+}
+
+html:not(.dark) section.bg-white {
+    background-color: var(--tv-surface-subtle) !important;
+}
+
+html:not(.dark) footer.bg-white,
+html:not(.dark) footer.bg-gray-50 {
+    background-color: var(--tv-surface-subtle) !important;
+    border-color: var(--tv-border) !important;
+}
+
+/* Frosted Nav & Elevated Cards */
+html:not(.dark) nav.backdrop-blur-md {
+    background-color: var(--tv-nav-glass) !important;
+    border-color: var(--tv-border) !important;
+    box-shadow: var(--tv-shadow);
+}
+
+html:not(.dark) .bg-white {
+    background-color: var(--tv-surface);
+}
+
+html:not(.dark) .bg-\[\#f8fafc\],
+html:not(.dark) .bg-\[\#f4f7fb\],
+html:not(.dark) .bg-gray-50\/40,
+html:not(.dark) .bg-gray-50\/70,
+html:not(.dark) .bg-gray-50\/50 {
+    background-color: var(--tv-surface-subtle) !important;
+}
+
+html:not(.dark) .border-gray-100,
+html:not(.dark) .border-gray-200,
+html:not(.dark) .border-gray-200\/50,
+html:not(.dark) .border-indigo-50 {
+    border-color: var(--tv-border) !important;
+}
+
+/* Form Inputs & Inset Controls in Light Mode */
+html:not(.dark) input:not([type="checkbox"]):not([type="radio"]),
+html:not(.dark) select,
+html:not(.dark) textarea {
+    border-color: var(--tv-border-strong);
+    color: var(--tv-ink-primary);
+}
+
+html:not(.dark) input::placeholder,
+html:not(.dark) textarea::placeholder {
+    color: var(--tv-ink-muted);
+}
+
+/* Crisp Readable Typography (scoped outside dark cards) */
+html:not(.dark) .text-gray-900,
+html:not(.dark) .text-slate-900 {
+    color: var(--tv-ink-primary);
+}
+
+html:not(.dark) .text-gray-600,
+html:not(.dark) .text-slate-600 {
+    color: var(--tv-ink-secondary);
+}
+
+/* Accessible Keyboard Focus Indicator Across Light & Dark */
+:focus-visible {
+    outline: 2px solid var(--tv-accent);
+    outline-offset: 2px;
+}

@@ -22,6 +22,7 @@
         }
       }
     </script>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="bg-gray-50 text-gray-900 dark:bg-fede-black dark:text-white transition-colors duration-300 antialiased flex flex-col min-h-screen">
@@ -49,18 +50,18 @@
         <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-white dark:bg-[#1a1a1a] border border-gray-100 dark:border-white/10 rounded-2xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 p-3 flex flex-col gap-2 z-50">
             <div class="px-3 py-2">
                 <h4 class="text-xs font-bold text-gray-900 dark:text-white mb-2">Premium Courses</h4>
-                <ul class="flex flex-col gap-1">
-                    <li><a href="courses.html" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Academy (Software Dev)</a></li>
-                    <li><a href="courses.html" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Data Science & ML</a></li>
-                </ul>
-            </div>
-            <div class="h-px bg-gray-100 dark:bg-white/10 my-1 mx-3"></div>
-            <div class="px-3 py-2">
-                <h4 class="text-xs font-bold text-gray-900 dark:text-white mb-2">Free Courses</h4>
-                <ul class="flex flex-col gap-1">
-                    <li><a href="courses.html" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Gamified Basics</a></li>
-                    <li><a href="courses.html" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Logic Masterclasses</a></li>
-                </ul>
+                                <ul class="flex flex-col gap-1">
+                                    <li><a href="courses.html?track=premium" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Academy (Software Dev)</a></li>
+                                    <li><a href="courses.html?q=Data%20Science" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Data Science & ML</a></li>
+                                </ul>
+                            </div>
+                            <div class="h-px bg-gray-100 dark:bg-white/10 my-1 mx-3"></div>
+                            <div class="px-3 py-2">
+                                <h4 class="text-xs font-bold text-gray-900 dark:text-white mb-2">Free Courses</h4>
+                                <ul class="flex flex-col gap-1">
+                                    <li><a href="courses.html?track=free" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Gamified Basics</a></li>
+                                    <li><a href="courses.html?q=Logic" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Logic Masterclasses</a></li>
+                                </ul>
             </div>
         </div>
     </div>
@@ -71,12 +72,31 @@
 </nav>
 
                 <div class="hidden lg:flex items-center gap-5">
-                    <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 hover:text-fede-neon transition-all hover:rotate-12 p-1">
+                    <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 hover:text-fede-neon transition-all hover:rotate-12 p-1" aria-label="Toggle theme">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="block dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
                     </button>
-                    <a href="login.html" class="px-5 py-2.5 rounded-full bg-blue-600 dark:bg-white text-white dark:text-black hover:bg-blue-700 transition-all font-bold shadow-md text-sm">Login</a>
+                    <a href="login.html" id="courses-auth-link" class="px-5 py-2.5 rounded-full bg-blue-600 dark:bg-white text-white dark:text-black hover:bg-blue-700 transition-all font-bold shadow-md text-sm">Login</a>
                 </div>
+
+                <div class="lg:hidden flex items-center gap-3">
+                    <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 p-2 rounded-lg" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="block dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 text-slate-900 dark:text-white rounded-lg" aria-label="Open navigation menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden lg:hidden mt-3 p-4 rounded-2xl bg-white/95 dark:bg-[#111111]/95 backdrop-blur-md border border-gray-200/60 dark:border-white/10 shadow-xl space-y-2">
+                <a href="index.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Home</a>
+                <a href="explore.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Explore</a>
+                <a href="courses.html" class="block px-4 py-2 rounded-xl text-sm font-semibold text-blue-600 dark:text-fede-neon bg-blue-50 dark:bg-white/5">Courses</a>
+                <a href="workspace.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Workspace</a>
+                <a href="events.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Events</a>
+                <a href="login.html" id="courses-mobile-auth" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-center bg-blue-600 dark:bg-fede-neon text-white dark:text-black">Login</a>
             </div>
         </div>
     </header>
@@ -93,10 +113,19 @@
                 </p>
             </div>
             
-            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 bg-white dark:bg-[#111111] p-2 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm w-full md:w-fit mb-10">
-                <button class="filter-btn active px-5 py-2.5 rounded-xl bg-blue-50 dark:bg-white/10 text-blue-700 dark:text-white text-sm font-bold transition-colors" data-filter="all">All Courses</button>
-                <button class="filter-btn px-5 py-2.5 rounded-xl text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm font-medium transition-colors" data-filter="premium">Premium Tracks</button>
-                <button class="filter-btn px-5 py-2.5 rounded-xl text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm font-medium transition-colors" data-filter="free">Free Basics</button>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 bg-white dark:bg-[#111111] p-2 rounded-2xl border border-gray-200 dark:border-white/10 shadow-sm w-full md:w-fit">
+                    <button type="button" class="filter-btn active px-5 py-2.5 rounded-xl bg-blue-50 dark:bg-white/10 text-blue-700 dark:text-white text-sm font-bold transition-colors" data-filter="all">All Courses</button>
+                    <button type="button" class="filter-btn px-5 py-2.5 rounded-xl text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm font-medium transition-colors" data-filter="premium">Premium Tracks</button>
+                    <button type="button" class="filter-btn px-5 py-2.5 rounded-xl text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white text-sm font-medium transition-colors" data-filter="free">Free Basics</button>
+                </div>
+
+                <div class="relative w-full md:w-72">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gray-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </div>
+                    <input id="course-search-input" type="search" placeholder="Search Python, React, SQL..." class="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#111111] border border-gray-200 dark:border-white/10 rounded-2xl text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 dark:focus:ring-fede-neon/40 shadow-sm">
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="course-grid">
@@ -224,7 +253,7 @@
                     </div>
                 </div>
 
-                <div class="course-card free flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
+                <div class="course-card free group flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
                     <div class="h-32 bg-[#f4f7fb] dark:bg-[#111] flex items-center justify-center relative">
                         <div class="flex flex-col gap-1 transform group-hover:-translate-y-2 transition-transform duration-500">
                             <div class="w-12 h-3 bg-blue-400 rounded-full"></div>
@@ -242,7 +271,7 @@
                     </div>
                 </div>
 
-                <div class="course-card free flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
+                <div class="course-card free group flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
                     <div class="h-32 bg-[#f4f7fb] dark:bg-[#111] flex items-center justify-center relative">
                         <div class="w-12 h-12 border-4 border-amber-400 rounded-lg transform rotate-45 group-hover:rotate-90 transition-transform duration-500"></div>
                     </div>
@@ -256,7 +285,7 @@
                     </div>
                 </div>
 
-                <div class="course-card free flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
+                <div class="course-card free group flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
                     <div class="h-32 bg-[#f4f7fb] dark:bg-[#111] flex items-center justify-center relative">
                         <div class="flex gap-2 transform group-hover:scale-110 transition-transform duration-500">
                             <div class="w-4 h-12 bg-emerald-400 rounded-t-sm"></div>
@@ -274,7 +303,7 @@
                     </div>
                 </div>
 
-                <div class="course-card free flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
+                <div class="course-card free group flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
                     <div class="h-32 bg-[#f4f7fb] dark:bg-[#111] flex items-center justify-center relative">
                         <div class="w-16 h-16 border-4 border-indigo-500 rounded-full border-t-transparent animate-spin group-hover:animate-none group-hover:rotate-45 transition-transform duration-500"></div>
                     </div>
@@ -288,7 +317,7 @@
                     </div>
                 </div>
 
-                <div class="course-card free flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
+                <div class="course-card free group flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
                     <div class="h-32 bg-[#f4f7fb] dark:bg-[#111] flex items-center justify-center relative">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" class="group-hover:scale-125 transition-transform duration-500"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/></svg>
                     </div>
@@ -302,7 +331,7 @@
                     </div>
                 </div>
 
-                <div class="course-card free flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
+                <div class="course-card free group flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
                     <div class="h-32 bg-[#f4f7fb] dark:bg-[#111] flex items-center justify-center relative">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" class="group-hover:-translate-y-2 transition-transform duration-500"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
                     </div>
@@ -316,7 +345,7 @@
                     </div>
                 </div>
 
-                <div class="course-card free flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
+                <div class="course-card free group flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
                     <div class="h-32 bg-[#f4f7fb] dark:bg-[#111] flex items-center justify-center relative">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2" class="group-hover:rotate-12 transition-transform duration-500"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/></svg>
                     </div>
@@ -330,7 +359,7 @@
                     </div>
                 </div>
 
-                <div class="course-card free flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
+                <div class="course-card free group flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
                     <div class="h-32 bg-[#f4f7fb] dark:bg-[#111] flex items-center justify-center relative">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" class="group-hover:scale-110 transition-transform duration-500"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
                     </div>
@@ -344,7 +373,7 @@
                     </div>
                 </div>
 
-                <div class="course-card free flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
+                <div class="course-card free group flex flex-col bg-white dark:bg-fede-grey border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
                     <div class="h-32 bg-[#f4f7fb] dark:bg-[#111] flex items-center justify-center relative">
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" class="group-hover:translate-x-2 transition-transform duration-500"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                     </div>
@@ -365,7 +394,7 @@
     <footer class="py-10 bg-white dark:bg-fede-black border-t border-gray-200 dark:border-white/5 mt-auto transition-colors duration-300">
         <div class="container mx-auto px-4 text-center">
             <div class="flex items-center justify-center gap-2 mb-4">
-                <img src="assets/logo.jpg" alt="Codazc Logo" width="28" height="28" class="rounded-lg shadow-sm" onerror="this.src='https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-WG235CjCEHP7WeIYJidhuwwNnkOH7k.jpg'" />
+                <img src="assets/logo.jpg" alt="Codazc Logo" width="28" height="28" class="rounded-lg shadow-sm" onerror="this.onerror=null;this.src='assets/fede ai logo.jpg'" />
                 <span class="text-lg font-bold text-gray-900 dark:text-white">Codazc</span>
             </div>
             <div class="text-xs text-gray-500 dark:text-gray-600">
@@ -387,11 +416,12 @@
             
             <div class="flex flex-col gap-3">
                 <a href="login.html" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 dark:hover:bg-fede-neon text-white dark:hover:text-black rounded-xl font-bold transition-colors">Sign Up / Login</a>
-                <button onclick="closeAuthModal()" class="w-full py-3.5 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-900 dark:text-white rounded-xl font-bold transition-colors">Maybe Later</button>
+                <button type="button" onclick="closeAuthModal()" class="w-full py-3.5 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-900 dark:text-white rounded-xl font-bold transition-colors">Maybe Later</button>
             </div>
         </div>
     </div>
 
+    <script src="main.js"></script>
     <script>
         // Dark Mode Logic
         const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
@@ -404,58 +434,107 @@
         themeToggleBtns.forEach(btn => {
             btn.addEventListener('click', function() {
                 htmlElement.classList.toggle('dark');
-                if (htmlElement.classList.contains('dark')) {
-                    localStorage.setItem('theme', 'dark');
-                } else {
-                    localStorage.setItem('theme', 'light');
-                }
+                localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
             });
         });
 
-        // Filter Logic
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu')?.classList.toggle('hidden');
+        });
+
+        if (window.CodazcState && window.CodazcState.getUser()) {
+            const navAuth = document.getElementById('courses-auth-link');
+            const mobAuth = document.getElementById('courses-mobile-auth');
+            if (navAuth) { navAuth.textContent = 'Dashboard'; navAuth.href = 'dashboard.html'; }
+            if (mobAuth) { mobAuth.textContent = 'Dashboard'; mobAuth.href = 'dashboard.html'; }
+        }
+
+        // Combined Category + Search Filter Logic
         const filterBtns = document.querySelectorAll('.filter-btn');
         const courseCards = document.querySelectorAll('.course-card');
+        const searchInput = document.getElementById('course-search-input');
+        let currentFilter = 'all';
+
+        function applyCourseFilters() {
+            const query = (searchInput?.value || '').trim().toLowerCase();
+            courseCards.forEach(card => {
+                const matchesTrack = currentFilter === 'all' || card.classList.contains(currentFilter);
+                const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+                card.style.display = (matchesTrack && matchesQuery) ? 'flex' : 'none';
+            });
+        }
+
+        function setActiveFilter(filterValue) {
+            currentFilter = filterValue;
+            filterBtns.forEach(b => {
+                const isTarget = b.getAttribute('data-filter') === filterValue;
+                b.classList.toggle('active', isTarget);
+                b.classList.toggle('bg-blue-50', isTarget);
+                b.classList.toggle('dark:bg-white/10', isTarget);
+                b.classList.toggle('text-blue-700', isTarget);
+                b.classList.toggle('dark:text-white', isTarget);
+                b.classList.toggle('font-bold', isTarget);
+                b.classList.toggle('text-gray-600', !isTarget);
+                b.classList.toggle('dark:text-gray-400', !isTarget);
+            });
+            applyCourseFilters();
+        }
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                filterBtns.forEach(b => {
-                    b.classList.remove('bg-blue-50', 'dark:bg-white/10', 'text-blue-700', 'dark:text-white');
-                    b.classList.add('text-gray-600', 'dark:text-gray-400');
-                });
-                btn.classList.add('bg-blue-50', 'dark:bg-white/10', 'text-blue-700', 'dark:text-white');
-                btn.classList.remove('text-gray-600', 'dark:text-gray-400');
-
-                const filterValue = btn.getAttribute('data-filter');
-                courseCards.forEach(card => {
-                    if (filterValue === 'all' || card.classList.contains(filterValue)) {
-                        card.style.display = 'flex'; 
-                    } else {
-                        card.style.display = 'none'; 
-                    }
-                });
+                setActiveFilter(btn.getAttribute('data-filter'));
             });
         });
 
-        // ----------------------------------------------------
-        // AUTH MODAL LOGIC
-        // ----------------------------------------------------
-        const authModal = document.getElementById('authModal');
-        const authModalCard = document.getElementById('authModalCard');
+        searchInput?.addEventListener('input', applyCourseFilters);
 
-        // Function to open the modal (triggered by the Enroll buttons)
+        // Route course CTA clicks directly to enrollment flow with course title & price
         function openAuthModal(e) {
-            e.preventDefault(); // Prevents the button from refreshing the page or jumping to top
+            if (e) e.preventDefault();
+            const card = e?.target?.closest('.course-card');
+            if (card) {
+                const title = card.querySelector('h3')?.textContent?.trim() || 'Codazc Course';
+                const isPremium = card.classList.contains('premium');
+                if (isPremium) {
+                    const priceText = card.querySelector('span.text-lg, span.font-bold')?.textContent?.trim() || '₹600';
+                    const cleanPrice = priceText.replace(/[^0-9]/g, '') || '600';
+                    window.location.href = `premium-enroll.html?course=${encodeURIComponent(title)}&price=${encodeURIComponent(cleanPrice)}`;
+                } else {
+                    window.location.href = `free-enroll.html?course=${encodeURIComponent(title)}`;
+                }
+                return;
+            }
+            const authModal = document.getElementById('authModal');
+            const authModalCard = document.getElementById('authModalCard');
             authModal.classList.remove('opacity-0', 'pointer-events-none');
             authModalCard.classList.remove('scale-90');
             authModalCard.classList.add('scale-100');
         }
 
-        // Function to close the modal (triggered by the 'Maybe Later' button)
         function closeAuthModal() {
+            const authModal = document.getElementById('authModal');
+            const authModalCard = document.getElementById('authModalCard');
             authModal.classList.add('opacity-0', 'pointer-events-none');
             authModalCard.classList.remove('scale-100');
             authModalCard.classList.add('scale-90');
         }
+
+        document.getElementById('authModal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'authModal') closeAuthModal();
+        });
+
+        // Apply URL query parameters (?track=premium|free, ?q=...)
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const track = params.get('track');
+            const q = params.get('q');
+            if (q && searchInput) searchInput.value = q;
+            if (track === 'premium' || track === 'free') {
+                setActiveFilter(track);
+            } else {
+                applyCourseFilters();
+            }
+        });
     </script>
 </body>
 </html>

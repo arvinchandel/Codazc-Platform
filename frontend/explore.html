@@ -96,16 +96,16 @@
                             <div class="px-3 py-2">
                                 <h4 class="text-xs font-bold text-gray-900 dark:text-white mb-2">Premium Courses</h4>
                                 <ul class="flex flex-col gap-1">
-                                    <li><a href="courses.html" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Academy (Software Dev)</a></li>
-                                    <li><a href="courses.html" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Data Science & ML</a></li>
+                                    <li><a href="courses.html?track=premium" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Academy (Software Dev)</a></li>
+                                    <li><a href="courses.html?q=Data%20Science" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Data Science & ML</a></li>
                                 </ul>
                             </div>
                             <div class="h-px bg-gray-100 dark:bg-white/10 my-1 mx-3"></div>
                             <div class="px-3 py-2">
                                 <h4 class="text-xs font-bold text-gray-900 dark:text-white mb-2">Free Courses</h4>
                                 <ul class="flex flex-col gap-1">
-                                    <li><a href="courses.html" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Gamified Basics</a></li>
-                                    <li><a href="courses.html" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Logic Masterclasses</a></li>
+                                    <li><a href="courses.html?track=free" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Gamified Basics</a></li>
+                                    <li><a href="courses.html?q=Logic" class="block px-3 py-2 rounded-lg text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-fede-neon transition-colors">Logic Masterclasses</a></li>
                                 </ul>
                             </div>
                         </div>
@@ -120,18 +120,27 @@
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-500 group-hover:text-fede-neon transition-colors"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                         </div>
-                        <input type="text" placeholder="Ask FEDE..." class="pl-9 pr-4 py-2 bg-[#111111]/80 backdrop-blur-md hover:bg-white/5 border border-white/10 rounded-full text-sm text-white focus:outline-none focus:ring-1 focus:ring-fede-neon/50 transition-all w-40 xl:w-48 shadow-sm placeholder-gray-500">
+                        <input id="explore-ask-input" type="text" placeholder="Ask FEDE..." class="pl-9 pr-4 py-2 bg-[#111111]/80 backdrop-blur-md hover:bg-white/5 border border-white/10 rounded-full text-sm text-white focus:outline-none focus:ring-1 focus:ring-fede-neon/50 transition-all w-40 xl:w-48 shadow-sm placeholder-gray-500">
                     </div>
-                    <a href="login.html?mode=signup" class="px-5 py-2.5 rounded-full bg-white text-black hover:bg-fede-neon transition-all duration-300 text-sm font-bold shadow-[0_0_15px_rgba(204,255,0,0.1)] hover:shadow-[0_0_20px_rgba(204,255,0,0.4)] border-0 inline-block">
+                    <a href="login.html?mode=signup" id="explore-auth-cta" class="px-5 py-2.5 rounded-full bg-white text-black hover:bg-fede-neon transition-all duration-300 text-sm font-bold shadow-[0_0_15px_rgba(204,255,0,0.1)] hover:shadow-[0_0_20px_rgba(204,255,0,0.4)] border-0 inline-block">
                         Get Started
                     </a>
                 </div>
 
                 <div class="lg:hidden flex items-center gap-4">
-                    <button id="mobile-menu-btn" class="p-2 text-white transition-colors duration-300">
+                    <button id="mobile-menu-btn" class="p-2 text-white transition-colors duration-300" aria-label="Open navigation menu">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
                     </button>
                 </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden lg:hidden mt-3 p-4 rounded-2xl bg-[#111111]/95 backdrop-blur-md border border-white/10 shadow-xl space-y-2">
+                <a href="index.html" class="block px-4 py-2 rounded-xl text-sm text-gray-300 hover:bg-white/5">Home</a>
+                <a href="explore.html" class="block px-4 py-2 rounded-xl text-sm font-semibold text-fede-neon bg-white/5">Explore</a>
+                <a href="courses.html" class="block px-4 py-2 rounded-xl text-sm text-gray-300 hover:bg-white/5">Courses</a>
+                <a href="workspace.html" class="block px-4 py-2 rounded-xl text-sm text-gray-300 hover:bg-white/5">Workspace</a>
+                <a href="events.html" class="block px-4 py-2 rounded-xl text-sm text-gray-300 hover:bg-white/5">Events</a>
+                <a href="login.html?mode=signup" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-center bg-fede-neon text-black">Get Started</a>
             </div>
         </div>
     </header>
@@ -144,7 +153,7 @@
                 <h1 class="ghost-text text-[7rem] sm:text-[10rem] md:text-[12rem] lg:text-[15rem] leading-none text-white uppercase drop-shadow-[0_10px_30px_rgba(255,255,255,0.05)]">FEDE</h1>
             </div>
             <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-[65vh] md:h-[75vh] lg:h-[80vh] flex justify-center items-end z-20 pointer-events-none">
-                <img src="assets/fede-removebg-preview.png" alt="FEDE Figure" class="h-full w-auto object-contain object-bottom drop-shadow-[0_-20px_50px_rgba(0,0,0,0.9)]" onerror="this.src='fede-removebg-preview.png'">
+                <img src="assets/fede-removebg-preview.png" alt="FEDE Figure" class="h-full w-auto object-contain object-bottom drop-shadow-[0_-20px_50px_rgba(0,0,0,0.9)]" onerror="this.style.display='none'">
             </div>
             <div class="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-t from-fede-black via-fede-black/90 to-transparent z-40 flex items-end justify-center pb-12 pointer-events-none">
                 <a href="#dashboard" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-white text-sm font-bold hover:bg-white/10 transition-all pointer-events-auto">
@@ -372,13 +381,17 @@
             </div>
         </section>
 
-        <section class="relative py-32 bg-fede-black flex flex-col justify-center items-center border-t border-white/5 overflow-hidden">
+        <section class="relative py-28 bg-fede-black flex flex-col justify-center items-center border-t border-white/5 overflow-hidden">
             <div class="absolute inset-0 star-pattern z-0 opacity-10"></div>
-            <div class="relative z-10 text-center px-4 w-full">
-                <h2 class="ghost-text text-[4rem] sm:text-[6rem] md:text-[8rem] lg:text-[10rem] leading-none text-white drop-shadow-[0_10px_30px_rgba(255,255,255,0.05)] uppercase">
-                    COMING SOON
+            <div class="relative z-10 text-center px-4 w-full max-w-4xl">
+                <h2 class="ghost-text text-[3.5rem] sm:text-[5.5rem] md:text-[7.5rem] lg:text-[9rem] leading-none text-white drop-shadow-[0_10px_30px_rgba(255,255,255,0.05)] uppercase">
+                    BUILD LOGIC
                 </h2>
-                <p class="text-gray-500 tracking-[0.3em] uppercase text-sm mt-4">The next evolution of the Logic Layer.</p>
+                <p class="text-gray-400 tracking-[0.2em] uppercase text-xs sm:text-sm mt-4 mb-8">Launch live Fede AI mentoring, interactive games, and hands-on projects.</p>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <a href="workspace.html#fede-chat" class="px-7 py-3.5 rounded-full bg-fede-neon text-black font-bold text-sm hover:bg-[#b8e600] transition-colors">Chat with Fede AI</a>
+                    <a href="courses.html" class="px-7 py-3.5 rounded-full border border-white/20 text-white font-bold text-sm hover:border-fede-neon hover:text-fede-neon transition-colors">Explore Curriculum</a>
+                </div>
             </div>
         </section>
     </main>
@@ -394,38 +407,39 @@
                 <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_5px_rgba(16,185,129,0.8)]"></div>
             </div>
             
-            <p class="text-sm font-bold text-gray-900 mb-4 leading-tight">Hey Arvin,<br>Do you need help with logic?</p>
+            <p id="widget-greeting" class="text-sm font-bold text-gray-900 mb-4 leading-tight">Hey Learner,<br>Do you need help with logic?</p>
             
             <div class="flex flex-col gap-2">
-                <div onclick="showLoginMeme()" class="bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl p-3 text-xs text-gray-700 font-medium cursor-pointer flex justify-between items-center transition-colors">
+                <a href="workspace.html?q=How%20does%20FEDE%20first-principles%20visualization%20work%3F#fede-chat" class="bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl p-3 text-xs text-gray-700 font-medium cursor-pointer flex justify-between items-center transition-colors">
                     Q. How does FEDE visualization work? <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gray-400"><path d="m9 18 6-6-6-6"/></svg>
-                </div>
-                <div onclick="showLoginMeme()" class="bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl p-3 text-xs text-gray-700 font-medium cursor-pointer flex justify-between items-center transition-colors">
+                </a>
+                <a href="workspace.html?q=How%20do%20I%20escape%20tutorial%20hell%20and%20build%20real%20coding%20logic%3F#fede-chat" class="bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl p-3 text-xs text-gray-700 font-medium cursor-pointer flex justify-between items-center transition-colors">
                     Q. How to escape Tutorial Hell? <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gray-400"><path d="m9 18 6-6-6-6"/></svg>
-                </div>
+                </a>
             </div>
             
-            <button onclick="showLoginMeme()" class="mt-5 w-full py-3 bg-fede-black text-white text-xs font-bold rounded-xl hover:bg-gray-800 transition-colors shadow-lg">Ask your doubts</button>
+            <a href="workspace.html#fede-chat" class="block text-center mt-5 w-full py-3 bg-fede-black text-white text-xs font-bold rounded-xl hover:bg-gray-800 transition-colors shadow-lg">Ask your doubts</a>
         </div>
 
-        <div onclick="showLoginMeme()" class="w-16 h-16 rounded-full border-2 border-fede-neon overflow-hidden cursor-pointer shadow-[0_0_20px_rgba(204,255,0,0.4)] hover:scale-110 transition-transform bg-fede-black relative z-10 pointer-events-auto">
-            <img src="assets/fede ai logo.jpg" alt="FEDE" class="w-full h-full object-cover object-center" onerror="this.src='fede ai logo.jpg'">
-        </div>
+        <a href="workspace.html#fede-chat" aria-label="Open Fede AI Chat" class="w-16 h-16 rounded-full border-2 border-fede-neon overflow-hidden cursor-pointer shadow-[0_0_20px_rgba(204,255,0,0.4)] hover:scale-110 transition-transform bg-fede-black relative z-10 pointer-events-auto block">
+            <img src="assets/fede ai logo.jpg" alt="FEDE" class="w-full h-full object-cover object-center" onerror="this.onerror=null;this.src='assets/logo.jpg'">
+        </a>
     </div>
 
     <footer class="py-12 bg-fede-black text-white border-t border-white/5">
         <div class="container mx-auto px-4 text-center">
             <div class="flex items-center justify-center gap-2 mb-6">
-                <img src="assets/logo.jpg" alt="Codazc Logo" width="32" height="32" class="rounded-lg opacity-80" onerror="this.src='https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-WG235CjCEHP7WeIYJidhuwwNnkOH7k.jpg'" />
+                <img src="assets/logo.jpg" alt="Codazc Logo" width="32" height="32" class="rounded-lg opacity-80" onerror="this.onerror=null;this.src='assets/fede ai logo.jpg'" />
                 <span class="text-xl font-bold">Codazc</span>
             </div>
             <p class="text-sm text-gray-500">
                 Building the Logic Layer of the Next Gen. <br>
-                <a href="mailto:arvinchandel265@gmail.com" class="hover:text-white transition-colors mt-2 inline-block">arvinchandel265@gmail.com</a>
+                <a href="mailto:hello@codazc.com" class="hover:text-white transition-colors mt-2 inline-block">hello@codazc.com</a>
             </p>
         </div>
     </footer>
 
+    <script src="main.js"></script>
     <script>
         function showFedeInfo(tab) {
             document.querySelectorAll('.info-content').forEach(el => el.classList.add('hidden'));
@@ -440,19 +454,28 @@
         }
         window.onload = () => showFedeInfo('logic');
 
-        // Logic for the Gen-Z Meme Toast
-        function showLoginMeme() {
-            const toast = document.getElementById('memeToast');
-            
-            // Slide up and fade in
-            toast.classList.remove('translate-y-32', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            
-            // Hide after 3.5 seconds
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
-                toast.classList.add('translate-y-32', 'opacity-0');
-            }, 3500);
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu')?.classList.toggle('hidden');
+        });
+
+        document.getElementById('explore-ask-input')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const q = e.target.value.trim();
+                window.location.href = q ? `workspace.html?q=${encodeURIComponent(q)}#fede-chat` : 'workspace.html#fede-chat';
+            }
+        });
+
+        if (window.CodazcState) {
+            const user = window.CodazcState.getUser();
+            if (user) {
+                const greeting = document.getElementById('widget-greeting');
+                if (greeting) greeting.innerHTML = `Hey ${user.name.split(' ')[0]},<br>Do you need help with logic?`;
+                const authCta = document.getElementById('explore-auth-cta');
+                if (authCta) {
+                    authCta.textContent = 'Dashboard';
+                    authCta.href = 'dashboard.html';
+                }
+            }
         }
     </script>
 </body>

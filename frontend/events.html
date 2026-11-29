@@ -42,6 +42,7 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
     </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="bg-gray-50 text-gray-900 dark:bg-fede-black dark:text-white transition-colors duration-300 antialiased flex flex-col min-h-screen overflow-x-hidden">
@@ -51,7 +52,7 @@
             <div class="flex items-center justify-between h-16 md:h-20">
                 
                 <a href="index.html" class="flex items-center gap-2 group">
-                    <img src="assets/logo.jpg" alt="Codazc Logo" width="36" height="36" class="rounded-lg shadow-md group-hover:opacity-80 transition-opacity" onerror="this.src='logo.jpg'"/>
+                    <img src="assets/logo.jpg" alt="Codazc Logo" width="36" height="36" class="rounded-lg shadow-md group-hover:opacity-80 transition-opacity" onerror="this.onerror=null;this.src='assets/fede ai logo.jpg'"/>
                     <span class="text-xl font-bold text-slate-900 dark:text-white transition-colors">Codazc</span>
                 </a>
 
@@ -64,12 +65,31 @@
                 </nav>
 
                 <div class="hidden lg:flex items-center gap-5">
-                    <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 hover:text-fede-neon transition-all hover:rotate-12 p-1">
+                    <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 hover:text-fede-neon transition-all hover:rotate-12 p-1" aria-label="Toggle theme">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="block dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
                     </button>
-                    <a href="login.html" class="px-5 py-2.5 rounded-full bg-blue-600 dark:bg-white text-white dark:text-black hover:bg-blue-700 transition-all font-bold shadow-md text-sm">Login</a>
+                    <a href="login.html" id="events-auth-link" class="px-5 py-2.5 rounded-full bg-blue-600 dark:bg-white text-white dark:text-black hover:bg-blue-700 transition-all font-bold shadow-md text-sm">Login</a>
                 </div>
+
+                <div class="lg:hidden flex items-center gap-3">
+                    <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 p-2 rounded-lg" aria-label="Toggle theme">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="block dark:hidden"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 text-slate-900 dark:text-white rounded-lg" aria-label="Open navigation menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="hidden lg:hidden mt-3 p-4 rounded-2xl bg-white/95 dark:bg-[#111111]/95 backdrop-blur-md border border-gray-200/60 dark:border-white/10 shadow-xl space-y-2">
+                <a href="index.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Home</a>
+                <a href="explore.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Explore</a>
+                <a href="courses.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Courses</a>
+                <a href="workspace.html" class="block px-4 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/5">Workspace</a>
+                <a href="events.html" class="block px-4 py-2 rounded-xl text-sm font-semibold text-blue-600 dark:text-fede-neon bg-blue-50 dark:bg-white/5">Events</a>
+                <a href="login.html" id="events-mobile-auth" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-center bg-blue-600 dark:bg-fede-neon text-white dark:text-black">Login</a>
             </div>
         </div>
     </header>
@@ -78,20 +98,20 @@
         <div class="mb-10 text-center md:text-left">
             <div class="flex flex-col md:flex-row md:items-end gap-4 mb-4">
                 <h1 class="text-3xl md:text-5xl font-black text-gray-900 dark:text-white tracking-tight">
-                    Learn Tech Skills with <span class="text-red-600 dark:text-red-500 uppercase italic">Masterclass</span>
+                    Workshops, Hackathons &amp; <span class="text-red-600 dark:text-red-500 uppercase italic">Masterclass</span>
                 </h1>
                 <span class="bg-red-600 text-white text-xs font-bold px-3 py-1 rounded mb-2 md:mb-3 tracking-widest">LIVE & RECORDED</span>
             </div>
-            <p class="text-gray-500 dark:text-gray-400">Experience learning from industry leaders for free. <span class="font-bold text-gray-800 dark:text-gray-300">(Login required to register)</span>.</p>
+            <p class="text-gray-500 dark:text-gray-400">Experience hands-on workshops, weekend hackathons, and coding challenges. <span class="font-bold text-gray-800 dark:text-gray-300">RSVP saves directly to your profile.</span></p>
         </div>
 
-        <div class="flex items-center gap-6 border-b border-gray-200 dark:border-white/10 mb-8 pb-3 text-sm font-semibold">
-            <button class="text-blue-600 dark:text-fede-neon border-b-2 border-blue-600 dark:border-fede-neon pb-3 -mb-[14px]">All Classes <span class="bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-400 text-[10px] px-2 py-0.5 rounded-full ml-1">11</span></button>
-            <button class="text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Live Class <span class="bg-gray-100 dark:bg-white/10 text-gray-500 text-[10px] px-2 py-0.5 rounded-full ml-1">1</span></button>
-            <button class="text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Recorded <span class="bg-gray-100 dark:bg-white/10 text-gray-500 text-[10px] px-2 py-0.5 rounded-full ml-1">10</span></button>
+        <div class="flex flex-wrap items-center gap-6 border-b border-gray-200 dark:border-white/10 mb-8 pb-3 text-sm font-semibold">
+            <button type="button" data-event-filter="all" class="event-tab text-blue-600 dark:text-fede-neon border-b-2 border-blue-600 dark:border-fede-neon pb-3 -mb-[14px]">All Events <span class="bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-400 text-[10px] px-2 py-0.5 rounded-full ml-1">5</span></button>
+            <button type="button" data-event-filter="live" class="event-tab text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Workshops &amp; Hackathons <span class="bg-gray-100 dark:bg-white/10 text-gray-500 text-[10px] px-2 py-0.5 rounded-full ml-1">3</span></button>
+            <button type="button" data-event-filter="recorded" class="event-tab text-gray-500 hover:text-gray-900 dark:hover:text-white transition-colors">Recorded <span class="bg-gray-100 dark:bg-white/10 text-gray-500 text-[10px] px-2 py-0.5 rounded-full ml-1">2</span></button>
         </div>
 
-        <div class="relative w-full bg-[#1a1a1a] rounded-2xl overflow-hidden shadow-2xl mb-16 border border-white/5 flex flex-col md:flex-row">
+        <div class="event-card live relative w-full bg-[#1a1a1a] rounded-2xl overflow-hidden shadow-2xl mb-16 border border-white/5 flex flex-col md:flex-row">
             
             <div class="absolute top-0 left-6 bg-red-500 text-white text-xs font-bold px-4 py-1.5 rounded-b-lg shadow-md z-20 flex items-center gap-2">
                 Next Live Masterclass! <span class="animate-pulse">🔴</span>
@@ -126,7 +146,7 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row sm:items-center gap-6">
-                    <button onclick="openAuthModal(event)" class="bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition-colors w-full sm:w-auto text-center">
+                    <button type="button" data-rsvp-id="evt-ds-masterclass" data-rsvp-title="Data Science Zero to Hero Roadmap" class="rsvp-btn bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition-colors w-full sm:w-auto text-center">
                         Register Now
                     </button>
                     
@@ -134,13 +154,13 @@
                         <div class="flex flex-col items-center">
                             <span class="text-xs text-gray-400 mb-1">Starting in</span>
                             <div class="flex gap-2 text-white font-mono text-sm bg-black/50 px-3 py-1.5 rounded-lg border border-white/10">
-                                <span>00<span class="text-gray-500 text-xs">d</span></span> :
-                                <span>15<span class="text-gray-500 text-xs">h</span></span> :
-                                <span>50<span class="text-gray-500 text-xs">m</span></span>
+                                <span><span id="cd-days">00</span><span class="text-gray-500 text-xs">d</span></span> :
+                                <span><span id="cd-hours">15</span><span class="text-gray-500 text-xs">h</span></span> :
+                                <span><span id="cd-mins">50</span><span class="text-gray-500 text-xs">m</span></span>
                             </div>
                         </div>
                         <div class="text-xs text-gray-400 flex items-center gap-1 mt-4">
-                            <span class="text-orange-500">🔥</span> <span class="font-bold text-white">583</span> registered
+                            <span class="text-orange-500">🔥</span> <span id="featured-rsvp-count" class="font-bold text-white">583</span> registered
                         </div>
                     </div>
                 </div>
@@ -155,6 +175,35 @@
 
         <div class="mb-6 flex justify-between items-end">
             <div>
+                <p class="text-[10px] font-bold text-blue-600 dark:text-fede-neon uppercase tracking-widest mb-1">Upcoming Competitions &amp; Sprints</p>
+                <h3 class="text-2xl font-bold">Hackathons &amp; Coding Challenges</h3>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+            <div class="event-card live bg-white dark:bg-fede-dark border border-gray-200 dark:border-white/10 rounded-2xl p-6 flex flex-col group hover:shadow-lg transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400">48h Hackathon</span>
+                    <span class="text-xs text-gray-500 font-semibold">Next Weekend · Online</span>
+                </div>
+                <h4 class="text-xl font-bold mb-2">Codazc AI Logic Buildathon</h4>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 flex-grow">Build an interactive developer tool or learning widget powered by FastAPI and Gemini AI. Solo or teams up to 3.</p>
+                <button type="button" data-rsvp-id="evt-ai-buildathon" data-rsvp-title="Codazc AI Logic Buildathon" class="rsvp-btn w-full py-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-fede-neon dark:hover:bg-[#b8e600] text-white dark:text-black rounded-lg text-sm font-bold transition-colors">Register / RSVP</button>
+            </div>
+
+            <div class="event-card live bg-white dark:bg-fede-dark border border-gray-200 dark:border-white/10 rounded-2xl p-6 flex flex-col group hover:shadow-lg transition-all">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400">Coding Challenge</span>
+                    <span class="text-xs text-gray-500 font-semibold">Every Saturday · 90 mins</span>
+                </div>
+                <h4 class="text-xl font-bold mb-2">DSA &amp; Recursion Speedrun</h4>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 flex-grow">Solve 5 curated array, tree, and dynamic programming problems with real-time Fede AI dry-run hints after submission.</p>
+                <button type="button" data-rsvp-id="evt-dsa-speedrun" data-rsvp-title="DSA & Recursion Speedrun" class="rsvp-btn w-full py-2.5 bg-blue-600 hover:bg-blue-700 dark:bg-fede-neon dark:hover:bg-[#b8e600] text-white dark:text-black rounded-lg text-sm font-bold transition-colors">Register / RSVP</button>
+            </div>
+        </div>
+
+        <div class="mb-6 flex justify-between items-end">
+            <div>
                 <p class="text-[10px] font-bold text-blue-600 dark:text-fede-neon uppercase tracking-widest mb-1">Learn whenever you want</p>
                 <h3 class="text-2xl font-bold">Watch Previous Recordings</h3>
             </div>
@@ -162,24 +211,24 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-24">
             
-            <div class="bg-white dark:bg-fede-dark border border-gray-200 dark:border-white/10 rounded-2xl p-6 flex flex-col group hover:shadow-lg transition-all">
+            <div class="event-card recorded bg-white dark:bg-fede-dark border border-gray-200 dark:border-white/10 rounded-2xl p-6 flex flex-col group hover:shadow-lg transition-all">
                 <div class="h-32 bg-indigo-50 dark:bg-[#0a0a0a] rounded-xl mb-6 flex items-center justify-center border border-gray-100 dark:border-white/5 relative overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 to-purple-500/10"></div>
                     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-indigo-500 group-hover:scale-110 transition-transform"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
                 </div>
                 <h4 class="text-xl font-bold mb-2">Freelancing 101: Video Editing & Music Prod.</h4>
                 <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 flex-grow">Learn how to monetize your creative skills. We cover software basics, finding clients, pricing models, and delivering pro-level audio/video assets.</p>
-                <button onclick="openAuthModal(event)" class="w-full py-2.5 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 rounded-lg text-sm font-bold transition-colors">Register to Watch</button>
+                <button type="button" data-rsvp-id="evt-rec-freelance" data-rsvp-title="Freelancing 101 Recording" class="rsvp-btn w-full py-2.5 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 rounded-lg text-sm font-bold transition-colors">Save Recording Access</button>
             </div>
 
-            <div class="bg-white dark:bg-fede-dark border border-gray-200 dark:border-white/10 rounded-2xl p-6 flex flex-col group hover:shadow-lg transition-all">
+            <div class="event-card recorded bg-white dark:bg-fede-dark border border-gray-200 dark:border-white/10 rounded-2xl p-6 flex flex-col group hover:shadow-lg transition-all">
                 <div class="h-32 bg-pink-50 dark:bg-[#0a0a0a] rounded-xl mb-6 flex items-center justify-center border border-gray-100 dark:border-white/5 relative overflow-hidden">
                     <div class="absolute inset-0 bg-gradient-to-r from-pink-500/10 to-orange-500/10"></div>
                     <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-pink-500 group-hover:scale-110 transition-transform"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
                 </div>
                 <h4 class="text-xl font-bold mb-2">UI/UX: Designing Safe & Accessible Interfaces</h4>
                 <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 flex-grow">What is UI/UX really? We discuss color psychology, protecting user data visually, and the complete 6-month roadmap to becoming a designer.</p>
-                <button onclick="openAuthModal(event)" class="w-full py-2.5 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 rounded-lg text-sm font-bold transition-colors">Register to Watch</button>
+                <button type="button" data-rsvp-id="evt-rec-uiux" data-rsvp-title="UI/UX Accessibility Recording" class="rsvp-btn w-full py-2.5 bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 rounded-lg text-sm font-bold transition-colors">Save Recording Access</button>
             </div>
 
         </div>
@@ -206,7 +255,7 @@
                 <p class="text-xs text-blue-600 dark:text-fede-neon font-bold mb-2">AI Agents</p>
                 <h4 class="text-lg font-bold mb-2 leading-tight group-hover:underline">The Rise of Autonomous AI Agents: How to use them efficiently</h4>
                 <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-4">Discover the frameworks behind the newest AI agents launched this month and the exact prompts needed to automate your daily workflows.</p>
-                <a href="#" class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1">Read Article <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <button type="button" onclick="openArticleModal(0)" class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1 hover:text-blue-600 dark:hover:text-fede-neon">Read Article <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             </div>
 
             <div class="bg-transparent group cursor-pointer">
@@ -220,7 +269,7 @@
                 <p class="text-xs text-blue-600 dark:text-fede-neon font-bold mb-2">Tech News</p>
                 <h4 class="text-lg font-bold mb-2 leading-tight group-hover:underline">GPT-5 and Beyond: What's new in the tech industry this week?</h4>
                 <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-4">A breakdown of the latest hardware releases, LLM updates, and what it means for developers entering the job market in 2026.</p>
-                <a href="#" class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1">Read Article <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <button type="button" onclick="openArticleModal(1)" class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1 hover:text-blue-600 dark:hover:text-fede-neon">Read Article <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             </div>
 
             <div class="bg-transparent group cursor-pointer">
@@ -233,7 +282,7 @@
                 <p class="text-xs text-blue-600 dark:text-fede-neon font-bold mb-2">Career</p>
                 <h4 class="text-lg font-bold mb-2 leading-tight group-hover:underline">The Future of Creative Freelancing in an AI World</h4>
                 <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-4">Is it safe to pursue graphic design or music production? Here is how freelancers are leveraging AI to double their output safely.</p>
-                <a href="#" class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1">Read Article <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <button type="button" onclick="openArticleModal(2)" class="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-1 hover:text-blue-600 dark:hover:text-fede-neon">Read Article <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             </div>
 
         </div>
@@ -243,7 +292,7 @@
     <footer class="py-10 bg-white dark:bg-fede-black border-t border-gray-200 dark:border-white/5 mt-auto">
         <div class="container mx-auto px-4 text-center">
             <div class="flex items-center justify-center gap-2 mb-4">
-                <img src="assets/logo.jpg" alt="Codazc Logo" width="28" height="28" class="rounded-lg shadow-sm" onerror="this.src='logo.jpg'" />
+                <img src="assets/logo.jpg" alt="Codazc Logo" width="28" height="28" class="rounded-lg shadow-sm" onerror="this.onerror=null;this.src='assets/fede ai logo.jpg'" />
                 <span class="text-lg font-bold">Codazc</span>
             </div>
             <div class="text-xs text-gray-500">
@@ -251,6 +300,22 @@
             </div>
         </div>
     </footer>
+
+    <!-- Article Reader Modal -->
+    <div id="articleModal" class="fixed inset-0 bg-black/70 z-[2000] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-md">
+        <div class="bg-white dark:bg-fede-dark rounded-[2.5rem] p-8 max-w-xl w-full mx-4 transform scale-95 transition-transform duration-300 border border-gray-100 dark:border-white/10 shadow-2xl" id="articleModalCard">
+            <div class="flex items-center justify-between mb-3">
+                <span id="articleCategory" class="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-blue-50 text-blue-600 dark:bg-fede-neon/10 dark:text-fede-neon">Guide</span>
+                <button type="button" onclick="closeArticleModal()" class="text-xs font-bold text-gray-400 hover:text-gray-900 dark:hover:text-white">Close</button>
+            </div>
+            <h3 id="articleTitle" class="text-2xl font-black text-gray-900 dark:text-white mb-4">Article Title</h3>
+            <div id="articleBody" class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed space-y-3 mb-6"></div>
+            <div class="flex gap-3">
+                <a id="articleAskFede" href="workspace.html#fede-chat" class="flex-1 py-3 bg-blue-600 hover:bg-blue-700 dark:bg-fede-neon dark:hover:bg-[#b8e600] text-white dark:text-black rounded-xl text-center font-bold text-xs uppercase tracking-wider transition-colors">Discuss with Fede AI</a>
+                <button type="button" onclick="closeArticleModal()" class="px-5 py-3 rounded-xl bg-gray-100 dark:bg-white/5 text-xs font-bold text-gray-700 dark:text-gray-300">Done</button>
+            </div>
+        </div>
+    </div>
 
     <div id="authModal" class="fixed inset-0 bg-black/70 z-[2000] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-md">
         <div class="bg-white dark:bg-fede-dark rounded-[3rem] p-10 max-w-md w-full mx-4 text-center transform scale-90 transition-transform duration-300 border border-gray-100 dark:border-white/5 shadow-2xl" id="authModalCard">
@@ -263,11 +328,12 @@
             </p>
             <div class="flex flex-col gap-3">
                 <a href="login.html" class="w-full py-4 bg-red-600 hover:bg-red-700 text-white rounded-2xl font-black uppercase tracking-widest text-xs transition-all shadow-lg shadow-red-500/20">Sign In / Join Now</a>
-                <button onclick="closeAuthModal()" class="w-full py-4 text-gray-500 hover:text-gray-900 dark:hover:text-white font-bold transition-all text-xs">Maybe Later</button>
+                <button type="button" onclick="closeAuthModal()" class="w-full py-4 text-gray-500 hover:text-gray-900 dark:hover:text-white font-bold transition-all text-xs">Maybe Later</button>
             </div>
         </div>
     </div>
 
+    <script src="main.js"></script>
     <script>
         const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
         const htmlElement = document.documentElement;
@@ -283,11 +349,143 @@
             });
         });
 
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu')?.classList.toggle('hidden');
+        });
+
+        if (window.CodazcState && window.CodazcState.getUser()) {
+            const navAuth = document.getElementById('events-auth-link');
+            const mobAuth = document.getElementById('events-mobile-auth');
+            if (navAuth) { navAuth.textContent = 'Dashboard'; navAuth.href = 'dashboard.html'; }
+            if (mobAuth) { mobAuth.textContent = 'Dashboard'; mobAuth.href = 'dashboard.html'; }
+        }
+
+        // Event Tabs Filter
+        const eventTabs = document.querySelectorAll('.event-tab');
+        const eventCards = document.querySelectorAll('.event-card');
+        eventTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const filter = tab.getAttribute('data-event-filter');
+                eventTabs.forEach(t => {
+                    const active = t === tab;
+                    t.classList.toggle('text-blue-600', active);
+                    t.classList.toggle('dark:text-fede-neon', active);
+                    t.classList.toggle('border-b-2', active);
+                    t.classList.toggle('border-blue-600', active);
+                    t.classList.toggle('dark:border-fede-neon', active);
+                    t.classList.toggle('pb-3', active);
+                    t.classList.toggle('-mb-[14px]', active);
+                    t.classList.toggle('text-gray-500', !active);
+                });
+                eventCards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.classList.contains(filter)) ? '' : 'none';
+                });
+            });
+        });
+
+        // RSVP Toggle Persisted in localStorage
+        const rsvpBtns = document.querySelectorAll('.rsvp-btn');
+        function syncRsvpButtons() {
+            const saved = window.CodazcState ? window.CodazcState.getEventRsvps() : [];
+            const featuredCountEl = document.getElementById('featured-rsvp-count');
+            if (featuredCountEl) {
+                featuredCountEl.textContent = saved.includes('evt-ds-masterclass') ? '584' : '583';
+            }
+            rsvpBtns.forEach(btn => {
+                const id = btn.dataset.rsvpId;
+                const isRegistered = saved.includes(id);
+                if (!btn.dataset.defaultLabel) btn.dataset.defaultLabel = btn.textContent.trim();
+                if (isRegistered) {
+                    btn.textContent = 'Registered ✓ (Cancel RSVP)';
+                    btn.classList.add('ring-2', 'ring-emerald-400');
+                } else {
+                    btn.textContent = btn.dataset.defaultLabel;
+                    btn.classList.remove('ring-2', 'ring-emerald-400');
+                }
+            });
+        }
+
+        rsvpBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!window.CodazcState) return;
+                window.CodazcState.toggleEventRsvp(btn.dataset.rsvpId, btn.dataset.rsvpTitle);
+                syncRsvpButtons();
+            });
+        });
+        syncRsvpButtons();
+
+        // Live Countdown Timer for Next Masterclass
+        let remainingSeconds = 15 * 3600 + 50 * 60;
+        function updateCountdown() {
+            const d = Math.floor(remainingSeconds / 86400);
+            const h = Math.floor((remainingSeconds % 86400) / 3600);
+            const m = Math.floor((remainingSeconds % 3600) / 60);
+            const dEl = document.getElementById('cd-days');
+            const hEl = document.getElementById('cd-hours');
+            const mEl = document.getElementById('cd-mins');
+            if (dEl) dEl.textContent = String(d).padStart(2, '0');
+            if (hEl) hEl.textContent = String(h).padStart(2, '0');
+            if (mEl) mEl.textContent = String(m).padStart(2, '0');
+            if (remainingSeconds > 0) remainingSeconds -= 60;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+
+        // Article Reader Modal
+        const ARTICLES = [
+            {
+                category: 'AI Agents',
+                title: 'The Rise of Autonomous AI Agents: How to use them efficiently',
+                body: [
+                    'Modern coding agents work best when given crisp specs, clear verification commands, and bounded scope rather than vague one-liners.',
+                    'Start by separating exploration from execution: ask your agent to trace data flow first, then implement small testable increments.',
+                    'Pair agent workflows with first-principles logic checks so you always understand every line of code shipped to production.'
+                ]
+            },
+            {
+                category: 'Tech News',
+                title: "Next-Gen Reasoning Models: What's changing for developers in 2026",
+                body: [
+                    'Tool-calling and structured reasoning have shifted developer interviews away from rote syntax toward system decomposition, debugging, and API design.',
+                    'Students who practice dry-running edge cases, latency budgets, and data modeling stand out immediately.'
+                ]
+            },
+            {
+                category: 'Career',
+                title: 'The Future of Creative Freelancing in an AI World',
+                body: [
+                    'Clients hire freelancers for taste, reliability, and clear problem framing—not just raw output speed.',
+                    'Using AI to handle boilerplate lets designers and engineers invest more time into accessibility, brand storytelling, and measurable product results.'
+                ]
+            }
+        ];
+
+        const articleModal = document.getElementById('articleModal');
+        const articleModalCard = document.getElementById('articleModalCard');
+        function openArticleModal(idx) {
+            const item = ARTICLES[idx] || ARTICLES[0];
+            document.getElementById('articleCategory').textContent = item.category;
+            document.getElementById('articleTitle').textContent = item.title;
+            document.getElementById('articleBody').innerHTML = item.body.map(p => `<p>${p}</p>`).join('');
+            document.getElementById('articleAskFede').href = `workspace.html?q=${encodeURIComponent('Summarize key developer takeaways from: ' + item.title)}#fede-chat`;
+            articleModal.classList.remove('opacity-0', 'pointer-events-none');
+            articleModalCard.classList.remove('scale-95');
+            articleModalCard.classList.add('scale-100');
+        }
+        function closeArticleModal() {
+            articleModal.classList.add('opacity-0', 'pointer-events-none');
+            articleModalCard.classList.remove('scale-100');
+            articleModalCard.classList.add('scale-95');
+        }
+        articleModal?.addEventListener('click', (e) => {
+            if (e.target === articleModal) closeArticleModal();
+        });
+
         const authModal = document.getElementById('authModal');
         const authModalCard = document.getElementById('authModalCard');
 
         function openAuthModal(e) {
-            e.preventDefault(); 
+            if (e) e.preventDefault(); 
             authModal.classList.remove('opacity-0', 'pointer-events-none');
             authModalCard.classList.remove('scale-90');
             authModalCard.classList.add('scale-100');

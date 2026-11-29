@@ -12,6 +12,7 @@
         darkMode: 'class',
       }
     </script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-white text-gray-900 dark:bg-[#09090b] dark:text-white transition-colors duration-300">
 
@@ -43,19 +44,19 @@
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16 md:h-20">
                     
-                    <div class="flex items-center gap-2">
+                    <a href="index.html" class="flex items-center gap-2">
                         <img 
-                            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-WG235CjCEHP7WeIYJidhuwwNnkOH7k.jpg" 
+                            src="assets/logo.jpg" 
                             alt="Codazc Logo" 
                             width="36" 
                             height="36" 
                             class="rounded-lg shadow-md"
-                            onerror="this.src='assets/logo.jpg'"
+                            onerror="this.onerror=null;this.src='assets/fede ai logo.jpg'"
                         />
                         <span class="text-xl font-bold text-slate-900 dark:text-white transition-colors duration-300">
                             Codazc
                         </span>
-                    </div>
+                    </a>
 
                     <nav class="hidden lg:flex items-center gap-6 px-8 py-3 rounded-full backdrop-blur-md bg-white/70 dark:bg-[#11111A]/80 border border-gray-200/50 dark:border-white/10 shadow-sm transition-all duration-300">
                     <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors duration-300 text-sm font-medium">Home</a>
@@ -70,7 +71,7 @@
                             <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400 group-hover:text-blue-500 transition-colors"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                             </div>
-                            <input type="text" placeholder="Search..." class="pl-9 pr-4 py-2 bg-white/70 dark:bg-[#11111A]/80 backdrop-blur-md hover:bg-white dark:hover:bg-white/10 border border-gray-200/50 dark:border-white/10 rounded-full text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all w-40 xl:w-48 shadow-sm">
+                            <input id="desktop-search-input" type="text" placeholder="Search courses..." class="pl-9 pr-4 py-2 bg-white/70 dark:bg-[#11111A]/80 backdrop-blur-md hover:bg-white dark:hover:bg-white/10 border border-gray-200/50 dark:border-white/10 rounded-full text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all w-40 xl:w-48 shadow-sm">
                         </div>
 
                         <button class="theme-toggle-btn text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:rotate-12 p-1" aria-label="Toggle Dark Mode">
@@ -78,7 +79,7 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden dark:block"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
                         </button>
 
-                        <button onclick="window.location.href='login.html?mode=signup'" class="px-5 py-2.5 rounded-full bg-[#8b5cf6] hover:bg-[#7c3aed] transition-all duration-300 text-white text-sm font-medium shadow-md hover:shadow-lg border-0">
+                        <button id="nav-auth-cta" onclick="window.location.href='login.html?mode=signup'" class="px-5 py-2.5 rounded-full bg-[#8b5cf6] hover:bg-[#7c3aed] transition-all duration-300 text-white text-sm font-medium shadow-md hover:shadow-lg border-0">
                             Get Started
                         </button>
                     </div>
@@ -100,7 +101,7 @@
                             <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-400"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                             </div>
-                            <input type="text" placeholder="Search..." class="w-full pl-9 pr-4 py-2 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg text-sm dark:text-white focus:outline-none focus:border-blue-500">
+                            <input id="mobile-search-input" type="text" placeholder="Search courses..." class="w-full pl-9 pr-4 py-2 bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-lg text-sm dark:text-white focus:outline-none focus:border-blue-500">
                         </div>
                         <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 text-sm font-medium py-2 px-3 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors">Home</a>
                         <a href="explore.html" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 text-sm font-medium py-2 px-3 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors">Explore</a>
@@ -244,9 +245,9 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <div id="services" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                     
-                    <div class="group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
+                    <a href="courses.html?q=HTML" class="block group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
                         <div class="flex items-start justify-between mb-6">
                             <div class="p-3.5 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 shadow-sm shadow-orange-500/20">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
@@ -257,9 +258,9 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                             Master the fundamentals of web development with semantic HTML5 and modern CSS techniques including Flexbox and Grid.
                         </p>
-                    </div>
+                    </a>
 
-                    <div class="group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
+                    <a href="courses.html?q=AI" class="block group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
                         <div class="flex items-start justify-between mb-6">
                             <div class="p-3.5 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 shadow-sm shadow-indigo-500/20">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
@@ -270,9 +271,9 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                             Dive into artificial intelligence and machine learning. Build intelligent systems that learn, adapt, and transform data into insights.
                         </p>
-                    </div>
+                    </a>
 
-                    <div class="group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
+                    <a href="courses.html?q=React" class="block group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
                         <div class="flex items-start justify-between mb-6">
                             <div class="p-3.5 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 shadow-sm shadow-cyan-500/20">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
@@ -283,9 +284,9 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                             Build scalable, high-performance web applications with React ecosystem and state management using Redux Toolkit.
                         </p>
-                    </div>
+                    </a>
 
-                    <div class="group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
+                    <a href="courses.html?q=Spreadsheet" class="block group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
                         <div class="flex items-start justify-between mb-6">
                             <div class="p-3.5 rounded-xl bg-gradient-to-br from-green-500 to-emerald-500 shadow-sm shadow-green-500/20">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
@@ -296,9 +297,9 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                             Advanced spreadsheet mastery with Excel and Google Sheets. Data analysis, automation, and visualization techniques.
                         </p>
-                    </div>
+                    </a>
 
-                    <div class="group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
+                    <a href="courses.html?q=Soft" class="block group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
                         <div class="flex items-start justify-between mb-6">
                             <div class="p-3.5 rounded-xl bg-gradient-to-br from-pink-500 to-rose-500 shadow-sm shadow-pink-500/20">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -309,9 +310,9 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                             Develop essential professional skills including communication, leadership, teamwork, and problem-solving abilities.
                         </p>
-                    </div>
+                    </a>
 
-                    <div class="group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
+                    <a href="courses.html?q=SQL" class="block group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300">
                         <div class="flex items-start justify-between mb-6">
                             <div class="p-3.5 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-500 shadow-sm shadow-amber-500/20">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
@@ -322,9 +323,9 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                             Master database management with SQL. Query optimization, data modeling, and working with relational databases.
                         </p>
-                    </div>
+                    </a>
 
-                    <div class="group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 lg:col-start-2">
+                    <a href="courses.html?q=UI" class="block group bg-white dark:bg-[#11111A] border border-gray-100 dark:border-white/5 rounded-2xl p-6 md:p-8 hover:border-indigo-500/30 dark:hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 lg:col-start-2">
                         <div class="flex items-start justify-between mb-6">
                             <div class="p-3.5 rounded-xl bg-gradient-to-br from-purple-500 to-fuchsia-500 shadow-sm shadow-purple-500/20">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
@@ -335,7 +336,7 @@
                         <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
                             Create stunning, user-centered digital experiences. Learn design thinking, prototyping, and modern design tools.
                         </p>
-                    </div>
+                    </a>
 
                 </div>
             </div>
@@ -606,21 +607,21 @@
                     
                     <div class="sm:col-span-2">
                         <div class="flex items-center gap-2 mb-4">
-                            <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-WG235CjCEHP7WeIYJidhuwwNnkOH7k.jpg" alt="Codazc Logo" width="40" height="40" class="rounded-lg shadow-sm" onerror="this.src='assets/logo.jpg'">
+                            <img src="assets/logo.jpg" alt="Codazc Logo" width="40" height="40" class="rounded-lg shadow-sm" onerror="this.onerror=null;this.src='assets/fede ai logo.jpg'">
                             <span class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Codazc</span>
                         </div>
                         <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 max-w-xs leading-relaxed">
                             Premium software development and education startup. Empowering the next generation of tech innovators.
                         </p>
                         <div class="space-y-3">
-                            <div class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+                            <a href="mailto:hello@codazc.com" class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500 dark:text-indigo-400"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                                 <span>hello@codazc.com</span>
-                            </div>
-                            <div class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
+                            </a>
+                            <a href="tel:+919876543210" class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500 dark:text-indigo-400"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                                 <span>+91 98765 43210</span>
-                            </div>
+                            </a>
                             <div class="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-400">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-500 dark:text-indigo-400"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
                                 <span>Punjab, India</span>
@@ -629,32 +630,32 @@
                     </div>
 
                     <div>
-                        <h4 class="font-bold text-gray-900 dark:text-white mb-4">Company</h4>
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-4">Platform</h4>
                         <ul class="space-y-3">
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About Us</a></li>
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Careers</a></li>
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Blog</a></li>
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Press</a></li>
+                            <li><a href="explore.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Explore Fede AI</a></li>
+                            <li><a href="workspace.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">AI Workspace</a></li>
+                            <li><a href="projects.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Projects Lab</a></li>
+                            <li><a href="events.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Events &amp; Workshops</a></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h4 class="font-bold text-gray-900 dark:text-white mb-4">Services</h4>
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-4">Tracks</h4>
                         <ul class="space-y-3">
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Web Development</a></li>
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">AI & ML Training</a></li>
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">UI/UX Design</a></li>
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Corporate Training</a></li>
+                            <li><a href="courses.html?track=free" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Free Foundation Courses</a></li>
+                            <li><a href="courses.html?track=premium" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">AI &amp; ML Training</a></li>
+                            <li><a href="courses.html?q=UI" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">UI/UX Design</a></li>
+                            <li><a href="premium-enroll.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Pro Membership</a></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h4 class="font-bold text-gray-900 dark:text-white mb-4">Support</h4>
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-4">Account</h4>
                         <ul class="space-y-3">
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Help Center</a></li>
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact Us</a></li>
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy Policy</a></li>
-                            <li><a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms of Service</a></li>
+                            <li><a href="dashboard.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Learner Dashboard</a></li>
+                            <li><a href="free-enroll.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Free Enrollment</a></li>
+                            <li><a href="login.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Sign In</a></li>
+                            <li><a href="login.html?mode=signup" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Create Account</a></li>
                         </ul>
                     </div>
                 </div>
@@ -665,19 +666,38 @@
                             © 2026 Codazc. All rights reserved.
                         </p>
                         <div class="flex items-center justify-center gap-4 sm:gap-6">
-                            <a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy</a>
-                            <a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a>
-                            <a href="#" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Cookies</a>
+                            <a href="explore.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About Fede</a>
+                            <a href="courses.html" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Curriculum</a>
+                            <a href="workspace.html#fede-chat" class="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Ask Fede</a>
                         </div>
                     </div>
                 </div>
             </div>
         </footer>
+        <script src="main.js"></script>
         <script>
             document.getElementById('mobile-menu-btn').addEventListener('click', function() {
                 const menu = document.getElementById('mobile-menu');
                 menu.classList.toggle('hidden');
             });
+
+            [document.getElementById('desktop-search-input'), document.getElementById('mobile-search-input')].forEach(input => {
+                if (!input) return;
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        const q = input.value.trim();
+                        window.location.href = q ? `courses.html?q=${encodeURIComponent(q)}` : 'courses.html';
+                    }
+                });
+            });
+
+            if (window.CodazcState && window.CodazcState.getUser()) {
+                const authBtn = document.getElementById('nav-auth-cta');
+                if (authBtn) {
+                    authBtn.textContent = 'Dashboard';
+                    authBtn.onclick = () => { window.location.href = 'dashboard.html'; };
+                }
+            }
         </script>
 
       </div>

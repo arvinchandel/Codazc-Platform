@@ -13,49 +13,54 @@
         }
         .sphere-1 { animation: float 6s ease-in-out infinite; }
         .sphere-2 { animation: float 8s ease-in-out infinite reverse; }
-        .sphere-3 { animation: float 5s ease-in-out infinite 1s; }
+        input[type="number"] { -moz-appearance: textfield; }
+        input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     </style>
 </head>
-<body class="bg-gradient-to-br from-orange-300 via-orange-400 to-orange-500 min-h-screen flex items-center justify-center p-4 relative overflow-hidden font-sans">
+<body class="bg-gradient-to-br from-orange-300 via-orange-400 to-orange-500 min-h-screen flex items-center justify-center p-4 relative overflow-y-auto font-sans">
 
     <div class="absolute top-10 left-10 w-40 h-40 bg-gradient-to-br from-orange-200 to-orange-400 rounded-full opacity-60 blur-sm sphere-1 pointer-events-none shadow-xl"></div>
     <div class="absolute top-1/2 right-10 w-64 h-64 bg-gradient-to-br from-orange-300 to-orange-500 rounded-full opacity-70 blur-md sphere-2 pointer-events-none shadow-2xl"></div>
     <div class="absolute bottom-10 left-1/4 w-32 h-32 bg-gradient-to-br from-orange-200 to-orange-400 rounded-full opacity-50 blur-sm sphere-3 pointer-events-none shadow-lg"></div>
 
-    <div class="relative z-10 w-full max-w-3xl bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+    <div class="relative z-10 w-full max-w-3xl bg-white rounded-3xl shadow-2xl p-8 md:p-12 my-6">
         
         <div class="flex justify-between items-center mb-8">
-            <div></div> <a href="login.html" class="text-xs font-bold text-gray-500">Already a Member? <span class="text-orange-500">Sign In</span></a>
+            <a href="courses.html" class="text-xs font-bold text-gray-500 hover:text-orange-500 transition-colors">&larr; Back to Courses</a>
+            <a href="login.html" class="text-xs font-bold text-gray-500">Already a Member? <span class="text-orange-500">Sign In</span></a>
         </div>
 
-        <h2 class="text-2xl font-bold text-center text-gray-900 mb-8">Sign up for Free Track</h2>
+        <h2 class="text-2xl font-bold text-center text-gray-900 mb-2">Sign up for Free Track</h2>
+        <p id="selectedCourseBadge" class="text-xs font-bold text-center text-orange-500 mb-8">Track: Free Codazc Foundation</p>
 
         <div class="flex items-center justify-center mb-10 text-xs">
             <div class="flex flex-col items-center gap-1"><div class="w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center font-bold">1</div><span class="text-gray-800 font-semibold">Basic Details</span></div>
             <div class="w-16 h-px bg-gray-200 mx-2 -mt-4"></div>
-            <div class="flex flex-col items-center gap-1"><div class="w-6 h-6 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center font-bold">2</div><span class="text-gray-400">Education</span></div>
+            <div class="flex flex-col items-center gap-1"><div class="w-6 h-6 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold">2</div><span class="text-gray-700 font-semibold">Education</span></div>
         </div>
 
-        <form id="enrollForm" class="space-y-6">
+        <div id="enrollError" class="hidden mb-6 px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-semibold"></div>
+
+        <form id="enrollForm" class="space-y-6" novalidate>
             
             <h3 class="text-lg font-bold text-gray-800 mb-4">Basic Details</h3>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
-                    <input type="text" required placeholder="Enter Full Name" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500">
+                    <label for="freeName" class="block text-xs font-bold text-gray-700 mb-1">Full Name</label>
+                    <input id="freeName" name="fullName" type="text" required placeholder="Enter Full Name" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500">
                 </div>
                 
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Email Address</label>
-                    <input type="email" required placeholder="name@college.edu" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500">
+                    <label for="freeEmail" class="block text-xs font-bold text-gray-700 mb-1">Email Address</label>
+                    <input id="freeEmail" name="email" type="email" required placeholder="name@college.edu" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500">
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Learning Goal</label>
-                    <select required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500">
+                    <label for="freeGoal" class="block text-xs font-bold text-gray-700 mb-1">Learning Goal</label>
+                    <select id="freeGoal" name="goal" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500">
                         <option value="">- Select Goal -</option>
                         <option value="interviews">Crack Interviews</option>
                         <option value="logic">Build Logic</option>
@@ -64,9 +69,8 @@
                 </div>
                 
                 <div>
-                    <label class="block text-xs font-bold text-gray-700 mb-1">Phone Number</label>
-                    <input type="number" required placeholder="9876543210" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500 hide-arrows">
-                    <style>input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }</style>
+                    <label for="freePhone" class="block text-xs font-bold text-gray-700 mb-1">Phone Number</label>
+                    <input id="freePhone" name="phone" type="tel" maxlength="10" required placeholder="9876543210" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-orange-500">
                 </div>
             </div>
 
@@ -74,12 +78,12 @@
                 <h3 class="text-lg font-bold text-gray-800 mb-4">Education</h3>
                 <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 flex flex-col md:flex-row gap-4">
                     <div class="flex-1">
-                        <label class="block text-xs font-bold text-gray-700 mb-1">College / University</label>
-                        <input type="text" required placeholder="Enter College" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-orange-500">
+                        <label for="freeCollege" class="block text-xs font-bold text-gray-700 mb-1">College / University</label>
+                        <input id="freeCollege" name="college" type="text" required placeholder="Enter College" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-orange-500">
                     </div>
                     <div class="w-full md:w-32">
-                        <label class="block text-xs font-bold text-gray-700 mb-1">Grad Year</label>
-                        <input type="number" required placeholder="YYYY" min="2020" max="2030" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-orange-500">
+                        <label for="freeYear" class="block text-xs font-bold text-gray-700 mb-1">Grad Year</label>
+                        <input id="freeYear" name="gradYear" type="number" required placeholder="2027" min="2020" max="2032" class="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-orange-500">
                     </div>
                 </div>
             </div>
@@ -93,28 +97,63 @@
     </div>
 
     <div id="successPopup" class="fixed inset-0 bg-black/80 z-[2000] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl p-8 max-w-sm text-center transform scale-90 transition-transform duration-300" id="popupCard">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full mx-4 text-center transform scale-90 transition-transform duration-300" id="popupCard">
             <div class="w-20 h-20 bg-orange-100 text-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl shadow-inner">
                 🔥
             </div>
-            <h2 class="text-2xl font-black text-gray-900 mb-2">Bet! You're In.</h2>
-            <p class="text-gray-500 text-sm mb-6">Successfully enrolled, no cap. Time to grind those logic points and build something crazy.</p>
-            <a href="workspace.html" class="block w-full py-3 bg-gray-900 hover:bg-black text-white rounded-xl font-bold transition-colors">
-                Let's get this bread 🚀
-            </a>
+            <h2 class="text-2xl font-black text-gray-900 mb-2">You're Enrolled!</h2>
+            <p id="popupSummary" class="text-gray-500 text-sm mb-6">Your free track access is active. Time to build your coding logic with Fede AI.</p>
+            <div class="flex flex-col gap-2.5">
+                <a href="workspace.html#fede-chat" class="block w-full py-3 bg-gray-900 hover:bg-black text-white rounded-xl font-bold transition-colors">
+                    Open Workspace
+                </a>
+                <a href="dashboard.html" class="block w-full py-3 bg-orange-50 hover:bg-orange-100 text-orange-600 rounded-xl font-bold text-sm transition-colors">
+                    Go to Dashboard
+                </a>
+            </div>
         </div>
     </div>
 
+    <script src="main.js"></script>
     <script>
-        // Form submission logic
+        const params = new URLSearchParams(window.location.search);
+        const selectedCourse = params.get('course') || 'Free Codazc Foundation';
+        document.getElementById('selectedCourseBadge').textContent = `Track: ${selectedCourse}`;
+
         const form = document.getElementById('enrollForm');
+        const errorBox = document.getElementById('enrollError');
         const popup = document.getElementById('successPopup');
         const popupCard = document.getElementById('popupCard');
 
+        function showEnrollError(msg) {
+            errorBox.textContent = msg;
+            errorBox.classList.remove('hidden');
+        }
+
         form.addEventListener('submit', function(e) {
-            e.preventDefault(); // Stop page from refreshing
-            
-            // Show the popup overlay
+            e.preventDefault();
+            errorBox.classList.add('hidden');
+
+            const name = document.getElementById('freeName').value.trim();
+            const email = document.getElementById('freeEmail').value.trim();
+            const goal = document.getElementById('freeGoal').value;
+            const phone = document.getElementById('freePhone').value.replace(/\D/g, '');
+            const college = document.getElementById('freeCollege').value.trim();
+            const gradYear = Number(document.getElementById('freeYear').value);
+
+            if (name.length < 2) return showEnrollError('Please enter your full name.');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showEnrollError('Please enter a valid email address.');
+            if (!goal) return showEnrollError('Please select your primary learning goal.');
+            if (phone.length < 10) return showEnrollError('Please enter a valid 10-digit phone number.');
+            if (college.length < 2) return showEnrollError('Please enter your college or university.');
+            if (!gradYear || gradYear < 2020 || gradYear > 2032) return showEnrollError('Please enter a graduation year between 2020 and 2032.');
+
+            if (window.CodazcState) {
+                window.CodazcState.setUser({ name, email, college });
+                window.CodazcState.enrollCourse({ title: selectedCourse, tier: 'Free', price: 'Free' });
+            }
+
+            document.getElementById('popupSummary').textContent = `${selectedCourse} is now unlocked for ${name}. Redirecting or choose where to start below.`;
             popup.classList.remove('opacity-0', 'pointer-events-none');
             popupCard.classList.remove('scale-90');
             popupCard.classList.add('scale-100');
