@@ -248,13 +248,13 @@
                 <div class="px-6 sm:px-8 py-4 border-t border-gray-100 dark:border-white/5 bg-white dark:bg-[#0F0F15] space-y-3">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mr-1">Quick Prompts:</span>
-                        <button type="button" class="fede-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 hover:bg-blue-600 hover:text-white dark:bg-white/5 dark:hover:bg-fede-neon dark:hover:text-black text-gray-700 dark:text-gray-300 border border-gray-200/70 dark:border-white/10 transition-all" data-prompt="Explain with Example">
+                        <button type="button" class="fede-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 hover:bg-blue-600 hover:text-white dark:bg-white/5 dark:hover:bg-fede-neon dark:hover:text-black text-gray-700 dark:text-gray-300 border border-gray-200/70 dark:border-white/10 transition-all" data-prompt="Explain with Example" data-mode="example">
                             Explain with Example
                         </button>
-                        <button type="button" class="fede-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 hover:bg-blue-600 hover:text-white dark:bg-white/5 dark:hover:bg-fede-neon dark:hover:text-black text-gray-700 dark:text-gray-300 border border-gray-200/70 dark:border-white/10 transition-all" data-prompt="Summarize">
+                        <button type="button" class="fede-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 hover:bg-blue-600 hover:text-white dark:bg-white/5 dark:hover:bg-fede-neon dark:hover:text-black text-gray-700 dark:text-gray-300 border border-gray-200/70 dark:border-white/10 transition-all" data-prompt="Summarize" data-mode="summarize">
                             Summarize
                         </button>
-                        <button type="button" class="fede-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 hover:bg-blue-600 hover:text-white dark:bg-white/5 dark:hover:bg-fede-neon dark:hover:text-black text-gray-700 dark:text-gray-300 border border-gray-200/70 dark:border-white/10 transition-all" data-prompt="Quiz Me">
+                        <button type="button" class="fede-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 hover:bg-blue-600 hover:text-white dark:bg-white/5 dark:hover:bg-fede-neon dark:hover:text-black text-gray-700 dark:text-gray-300 border border-gray-200/70 dark:border-white/10 transition-all" data-prompt="Quiz Me" data-mode="quiz">
                             Quiz Me
                         </button>
                     </div>
@@ -604,9 +604,11 @@
         });
 
         // ----------------------------------------------------
-        // FEDE AI CHAT (POST http://127.0.0.1:8000/chat)
+        // FEDE AI CHAT (POST http://127.0.0.1:8000/chat + SQLite Memory)
         // ----------------------------------------------------
-        const FEDE_API_URL = 'http://127.0.0.1:8000/chat';
+        const API_BASE = window.CodazcState ? window.CodazcState.API_BASE : 'http://127.0.0.1:8000';
+        const FEDE_API_URL = `${API_BASE}/chat`;
+        const sessionId = window.CodazcState ? window.CodazcState.getSessionId() : 'default';
         const chatForm = document.getElementById('fede-chat-form');
         const chatInput = document.getElementById('fede-chat-input');
         const sendBtn = document.getElementById('fede-send-btn');
@@ -616,6 +618,18 @@
 
         let lastTopic = '';
         let isSending = false;
+
+        function renderWelcomeMessage() {
+            chatMessages.innerHTML = `
+                <div class="flex items-start gap-3 max-w-3xl">
+                    <img src="assets/fede ai logo.jpg" alt="Fede" class="w-8 h-8 rounded-xl object-cover shrink-0 mt-0.5 border border-gray-200 dark:border-white/10" onerror="this.onerror=null;this.src='assets/logo.jpg'">
+                    <div class="bg-white dark:bg-[#14141c] border border-gray-100 dark:border-white/10 rounded-2xl rounded-tl-sm px-5 py-4 text-sm text-gray-700 dark:text-gray-200 shadow-sm leading-relaxed space-y-2">
+                        <p>Hey! I'm <strong>Fede</strong>, your Codazc AI logic mentor.</p>
+                        <p>Ask me any programming, computer science, or design question below — or click a quick prompt or <strong>Practice Now</strong> card above to get started.</p>
+                    </div>
+                </div>
+            `;
+        }
 
         function escapeHtml(str) {
             return str
@@ -747,11 +761,32 @@
             return wrapper;
         }
 
-        function replaceWithAssistantReply(loadingNode, replyText) {
+        function appendAssistantMessage(replyText, sources = []) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex items-start gap-3 max-w-3xl';
+            const sourceBadge = (Array.isArray(sources) && sources.length > 0)
+                ? `<p class="text-[10px] font-semibold text-gray-400 pt-1">Codazc Notes: ${sources.map(s => escapeHtml(s)).join(', ')}</p>`
+                : '';
+            wrapper.innerHTML = `
+                <img src="assets/fede ai logo.jpg" alt="Fede" class="w-8 h-8 rounded-xl object-cover shrink-0 mt-0.5 border border-gray-200 dark:border-white/10" onerror="this.onerror=null;this.src='assets/logo.jpg'">
+                <div class="bg-white dark:bg-[#14141c] border border-gray-100 dark:border-white/10 rounded-2xl rounded-tl-sm px-5 py-4 text-sm text-gray-700 dark:text-gray-200 shadow-sm space-y-2 max-w-full overflow-hidden">
+                    ${formatFedeReply(replyText)}
+                    ${sourceBadge}
+                </div>
+            `;
+            chatMessages.appendChild(wrapper);
+            scrollChatToBottom();
+        }
+
+        function replaceWithAssistantReply(loadingNode, replyText, sources = []) {
+            const sourceBadge = (Array.isArray(sources) && sources.length > 0)
+                ? `<p class="text-[10px] font-semibold text-gray-400 pt-1">Codazc Notes: ${sources.map(s => escapeHtml(s)).join(', ')}</p>`
+                : '';
             loadingNode.innerHTML = `
                 <img src="assets/fede ai logo.jpg" alt="Fede" class="w-8 h-8 rounded-xl object-cover shrink-0 mt-0.5 border border-gray-200 dark:border-white/10" onerror="this.onerror=null;this.src='assets/logo.jpg'">
                 <div class="bg-white dark:bg-[#14141c] border border-gray-100 dark:border-white/10 rounded-2xl rounded-tl-sm px-5 py-4 text-sm text-gray-700 dark:text-gray-200 shadow-sm space-y-2 max-w-full overflow-hidden">
                     ${formatFedeReply(replyText)}
+                    ${sourceBadge}
                 </div>
             `;
             scrollChatToBottom();
@@ -769,7 +804,7 @@
             scrollChatToBottom();
         }
 
-        async function sendFedeMessage(rawMessage) {
+        async function sendFedeMessage(rawMessage, mode = 'explain') {
             const userMessage = (rawMessage || '').trim();
             if (!userMessage || isSending) return;
 
@@ -782,13 +817,17 @@
             const loadingNode = appendLoadingBubble();
 
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 20000);
+            const timeoutId = setTimeout(() => controller.abort(), 25000);
 
             try {
                 const response = await fetch(FEDE_API_URL, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: userMessage }),
+                    body: JSON.stringify({
+                        message: userMessage,
+                        session_id: sessionId,
+                        mode: mode || 'explain'
+                    }),
                     signal: controller.signal
                 });
 
@@ -808,14 +847,14 @@
                     throw new Error('Unexpected response format from Fede backend.');
                 }
 
-                replaceWithAssistantReply(loadingNode, data.reply);
+                replaceWithAssistantReply(loadingNode, data.reply, data.sources || []);
                 if (window.CodazcState) {
                     window.CodazcState.addFedeHistory(userMessage, data.reply);
                 }
             } catch (err) {
                 let friendlyMsg = err.message || 'An unexpected error occurred while contacting Fede.';
                 if (err.name === 'AbortError') {
-                    friendlyMsg = 'Request timed out after 20 seconds. Please try sending your prompt again.';
+                    friendlyMsg = 'Request timed out after 25 seconds. Please try sending your prompt again.';
                 } else if (err.name === 'TypeError') {
                     friendlyMsg = 'Unable to reach the FastAPI server at http://127.0.0.1:8000/chat.';
                 }
@@ -833,54 +872,77 @@
             if (chatSection) {
                 chatSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
-            sendFedeMessage(`Teach me ${topic} for a tech interview and give me one practice question.`);
+            sendFedeMessage(`Teach me ${topic} for a tech interview and give me one practice question.`, 'explain');
         }
 
         chatForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            sendFedeMessage(chatInput.value);
+            sendFedeMessage(chatInput.value, 'explain');
         });
 
         chatInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' && !e.shiftKey) {
                 e.preventDefault();
-                sendFedeMessage(chatInput.value);
+                sendFedeMessage(chatInput.value, 'explain');
             }
         });
 
         quickChips.forEach(chip => {
             chip.addEventListener('click', () => {
                 const chipType = chip.dataset.prompt;
+                const mode = chip.dataset.mode || 'explain';
                 const typed = chatInput.value.trim();
                 const subject = typed || lastTopic || 'JavaScript closures and recursion';
 
                 if (chipType === 'Explain with Example') {
-                    sendFedeMessage(`Explain ${subject} with a clear real-world example.`);
+                    sendFedeMessage(`Explain ${subject} with a clear real-world example.`, mode);
                 } else if (chipType === 'Summarize') {
-                    sendFedeMessage(`Summarize ${subject} into concise key takeaways.`);
+                    sendFedeMessage(`Summarize ${subject} into concise key takeaways.`, mode);
                 } else if (chipType === 'Quiz Me') {
-                    sendFedeMessage(`Quiz me with a short practice question on ${subject}.`);
+                    sendFedeMessage(`Quiz me with a short practice question on ${subject}.`, mode);
                 } else {
-                    sendFedeMessage(`${chipType}: ${subject}`);
+                    sendFedeMessage(`${chipType}: ${subject}`, mode);
                 }
             });
         });
 
-        clearChatBtn?.addEventListener('click', () => {
+        clearChatBtn?.addEventListener('click', async () => {
             lastTopic = '';
-            chatMessages.innerHTML = `
-                <div class="flex items-start gap-3 max-w-3xl">
-                    <img src="assets/fede ai logo.jpg" alt="Fede" class="w-8 h-8 rounded-xl object-cover shrink-0 mt-0.5 border border-gray-200 dark:border-white/10" onerror="this.onerror=null;this.src='assets/logo.jpg'">
-                    <div class="bg-white dark:bg-[#14141c] border border-gray-100 dark:border-white/10 rounded-2xl rounded-tl-sm px-5 py-4 text-sm text-gray-700 dark:text-gray-200 shadow-sm leading-relaxed space-y-2">
-                        <p>Chat cleared! Ask me any programming, CS, or design question to start fresh.</p>
-                    </div>
-                </div>
-            `;
+            try {
+                await fetch(`${API_BASE}/chat/history/${encodeURIComponent(sessionId)}`, {
+                    method: 'DELETE'
+                });
+            } catch {
+                // Graceful offline fallback: still clear UI
+            }
+            renderWelcomeMessage();
             chatInput.focus();
         });
 
-        // Handle incoming ?q= prompt from Explore / Dashboard / Projects
-        window.addEventListener('DOMContentLoaded', () => {
+        async function loadSavedChatHistory() {
+            try {
+                const res = await fetch(`${API_BASE}/chat/history/${encodeURIComponent(sessionId)}`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && Array.isArray(data.messages) && data.messages.length > 0) {
+                    chatMessages.innerHTML = '';
+                    for (const msg of data.messages) {
+                        if (msg.role === 'user') {
+                            lastTopic = msg.content;
+                            appendUserMessage(msg.content);
+                        } else {
+                            appendAssistantMessage(msg.content);
+                        }
+                    }
+                }
+            } catch {
+                // Backend offline: keep default greeting
+            }
+        }
+
+        // Load saved SQLite history and handle incoming ?q= prompt
+        window.addEventListener('DOMContentLoaded', async () => {
+            await loadSavedChatHistory();
             const params = new URLSearchParams(window.location.search);
             const initialQuery = params.get('q');
             if (initialQuery && initialQuery.trim()) {
@@ -888,7 +950,7 @@
                 if (chatSection) {
                     chatSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 }
-                sendFedeMessage(initialQuery.trim());
+                sendFedeMessage(initialQuery.trim(), 'explain');
             }
         });
     </script>

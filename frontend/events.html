@@ -383,7 +383,7 @@
             });
         });
 
-        // RSVP Toggle Persisted in localStorage
+        // RSVP Toggle Synced with Backend SQLite + localStorage fallback
         const rsvpBtns = document.querySelectorAll('.rsvp-btn');
         function syncRsvpButtons() {
             const saved = window.CodazcState ? window.CodazcState.getEventRsvps() : [];
@@ -405,14 +405,59 @@
             });
         }
 
+        async function loadBackendRsvps() {
+            if (!window.CodazcState) return;
+            try {
+                const email = window.CodazcState.getUserEmail();
+                const data = await window.CodazcState.apiFetch(`/events/rsvp?email=${encodeURIComponent(email)}`);
+                if (data && Array.isArray(data.rsvps)) {
+                    window.CodazcState.setEventRsvps(data.rsvps.map(r => r.event_id));
+                    syncRsvpButtons();
+                }
+            } catch {
+                // Backend offline: rely on localStorage
+            }
+        }
+
         rsvpBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
                 if (!window.CodazcState) return;
-                window.CodazcState.toggleEventRsvp(btn.dataset.rsvpId, btn.dataset.rsvpTitle);
+                const eventId = btn.dataset.rsvpId;
+                const eventTitle = btn.dataset.rsvpTitle;
+                const email = window.CodazcState.getUserEmail();
+
+                try {
+                    const data = await window.CodazcState.apiFetch('/events/rsvp', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            user_email: email,
+                            event_id: eventId,
+                            event_title: eventTitle
+                        })
+                    });
+                    if (data && Array.isArray(data.rsvps)) {
+                        window.CodazcState.setEventRsvps(data.rsvps.map(r => r.event_id));
+                        if (data.registered) {
+                            window.CodazcState.addActivity({
+                                title: `RSVP: ${eventTitle}`,
+                                category: 'Event',
+                                status: 'Registered',
+                                detail: 'Upcoming'
+                            });
+                        }
+                        syncRsvpButtons();
+                        return;
+                    }
+                } catch {
+                    // Fallback to local toggle if backend is offline
+                }
+
+                window.CodazcState.toggleEventRsvp(eventId, eventTitle);
                 syncRsvpButtons();
             });
         });
         syncRsvpButtons();
+        loadBackendRsvps();
 
         // Live Countdown Timer for Next Masterclass
         let remainingSeconds = 15 * 3600 + 50 * 60;

@@ -1,10 +1,12 @@
 /**
- * Shared client-side state & navigation helpers for Codazc Platform.
- * Stores user session, course enrollments, event RSVPs, and Fede activity in localStorage.
+ * Shared client-side state & FastAPI API helpers for Codazc Platform.
+ * Stores user session, persistent chat session_id, enrollments, RSVPs, and offline fallbacks.
  */
 window.CodazcState = (() => {
+    const API_BASE = 'http://127.0.0.1:8000';
     const KEYS = {
         USER: 'codazc_user',
+        SESSION_ID: 'codazc_session_id',
         ENROLLED: 'codazc_enrolled_courses',
         EVENTS: 'codazc_events_rsvp',
         FEDE_HISTORY: 'codazc_fede_history',
@@ -32,10 +34,17 @@ window.CodazcState = (() => {
         return safeParse(KEYS.USER, null);
     }
 
+    function getUserEmail() {
+        const user = getUser();
+        return (user && user.email) ? user.email : 'learner@codazc.dev';
+    }
+
     function setUser(userObj) {
         safeSave(KEYS.USER, {
+            id: userObj.id || null,
             name: userObj.name || 'Codazc Learner',
             email: userObj.email || 'learner@codazc.dev',
+            plan: userObj.plan || 'free',
             college: userObj.college || '',
             loggedInAt: new Date().toISOString()
         });
@@ -46,6 +55,21 @@ window.CodazcState = (() => {
             localStorage.removeItem(KEYS.USER);
         } catch {
             // Ignore
+        }
+    }
+
+    function getSessionId() {
+        try {
+            let sid = localStorage.getItem(KEYS.SESSION_ID);
+            if (!sid) {
+                sid = (typeof crypto !== 'undefined' && crypto.randomUUID)
+                    ? `sess-${crypto.randomUUID()}`
+                    : `sess-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+                localStorage.setItem(KEYS.SESSION_ID, sid);
+            }
+            return sid;
+        } catch {
+            return 'default';
         }
     }
 
@@ -77,6 +101,10 @@ window.CodazcState = (() => {
 
     function getEventRsvps() {
         return safeParse(KEYS.EVENTS, []);
+    }
+
+    function setEventRsvps(eventIds) {
+        safeSave(KEYS.EVENTS, Array.isArray(eventIds) ? eventIds : []);
     }
 
     function toggleEventRsvp(eventId, eventTitle) {
@@ -155,18 +183,54 @@ window.CodazcState = (() => {
         return list;
     }
 
+    async function apiFetch(path, options = {}, timeoutMs = 15000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const res = await fetch(`${API_BASE}${path}`, {
+                ...options,
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(options.headers || {})
+                },
+                signal: controller.signal
+            });
+            let data = null;
+            try {
+                data = await res.json();
+            } catch {
+                data = null;
+            }
+            if (!res.ok) {
+                const msg = (data && data.detail) ? data.detail : `Request failed (${res.status})`;
+                const err = new Error(msg);
+                err.status = res.status;
+                err.isHttp = true;
+                throw err;
+            }
+            return data;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
     return {
+        API_BASE,
         getUser,
+        getUserEmail,
         setUser,
         clearUser,
+        getSessionId,
         getEnrolledCourses,
         enrollCourse,
         getEventRsvps,
+        setEventRsvps,
         toggleEventRsvp,
         getFedeHistory,
         addFedeHistory,
         getActivities,
         addActivity,
-        toggleActivityDone
+        toggleActivityDone,
+        apiFetch
     };
 })();

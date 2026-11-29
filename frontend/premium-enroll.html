@@ -176,7 +176,7 @@
             errorBox.classList.remove('hidden');
         }
 
-        function handleCheckoutSubmit() {
+        async function handleCheckoutSubmit() {
             errorBox.classList.add('hidden');
             const first = document.getElementById('premFirst').value.trim();
             const last = document.getElementById('premLast').value.trim();
@@ -191,10 +191,28 @@
             if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) return showPremError('Expiry date must be in MM/YY format.');
             if (cvv.length < 3 || cvv.length > 4) return showPremError('CVV must be 3 or 4 digits.');
 
+            payBtn.disabled = true;
+            payBtn.textContent = 'Processing...';
+
             if (window.CodazcState) {
-                window.CodazcState.setUser({ name: `${first} ${last}`, email });
+                window.CodazcState.setUser({ name: `${first} ${last}`, email, plan: 'premium' });
                 window.CodazcState.enrollCourse({ title: courseName, tier: 'Premium', price: `₹${coursePrice}` });
+                try {
+                    await window.CodazcState.apiFetch('/enroll', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            user_email: email,
+                            course_name: courseName,
+                            plan_type: 'premium'
+                        })
+                    });
+                } catch {
+                    // Graceful offline fallback: already saved in localStorage
+                }
             }
+
+            payBtn.disabled = false;
+            payBtn.textContent = 'Save & Continue';
 
             document.getElementById('step2Status').textContent = 'Verified ✓';
             document.getElementById('step2Status').classList.remove('text-gray-400');

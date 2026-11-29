@@ -130,7 +130,7 @@
             errorBox.classList.remove('hidden');
         }
 
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', async function(e) {
             e.preventDefault();
             errorBox.classList.add('hidden');
 
@@ -148,12 +148,35 @@
             if (college.length < 2) return showEnrollError('Please enter your college or university.');
             if (!gradYear || gradYear < 2020 || gradYear > 2032) return showEnrollError('Please enter a graduation year between 2020 and 2032.');
 
-            if (window.CodazcState) {
-                window.CodazcState.setUser({ name, email, college });
-                window.CodazcState.enrollCourse({ title: selectedCourse, tier: 'Free', price: 'Free' });
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enrolling...';
             }
 
-            document.getElementById('popupSummary').textContent = `${selectedCourse} is now unlocked for ${name}. Redirecting or choose where to start below.`;
+            if (window.CodazcState) {
+                window.CodazcState.setUser({ name, email, college, plan: 'free' });
+                window.CodazcState.enrollCourse({ title: selectedCourse, tier: 'Free', price: 'Free' });
+                try {
+                    await window.CodazcState.apiFetch('/enroll', {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            user_email: email,
+                            course_name: selectedCourse,
+                            plan_type: 'free'
+                        })
+                    });
+                } catch {
+                    // Graceful offline fallback: already saved in localStorage
+                }
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Save & Continue';
+            }
+
+            document.getElementById('popupSummary').textContent = `${selectedCourse} is now unlocked for ${name}. Choose where to start below.`;
             popup.classList.remove('opacity-0', 'pointer-events-none');
             popupCard.classList.remove('scale-90');
             popupCard.classList.add('scale-100');

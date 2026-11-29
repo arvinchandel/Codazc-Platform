@@ -154,18 +154,20 @@
             return (target && /^[a-zA-Z0-9_-]+\.html(#.*)?$/.test(target)) ? target : 'dashboard.html';
         }
 
-        function completeAuth(name, email) {
+        function completeAuth(userObj) {
             if (window.CodazcState) {
-                window.CodazcState.setUser({ name, email });
+                window.CodazcState.setUser(userObj);
             }
             submitBtn.disabled = true;
             submitBtn.innerHTML = "Redirecting...";
-            showFeedback(`Welcome, ${name}! Redirecting to your dashboard...`, false);
+            showFeedback(`Welcome, ${userObj.name}! Redirecting to your dashboard...`, false);
             setTimeout(() => { window.location.href = getRedirectTarget(); }, 650);
         }
 
         function oauthLogin(provider) {
-            completeAuth(`Codazc ${provider} Learner`, `${provider.toLowerCase()}@codazc.dev`);
+            const name = `Codazc ${provider} Learner`;
+            const email = `${provider.toLowerCase()}@codazc.dev`;
+            completeAuth({ name, email, plan: 'free' });
         }
 
         forgotPassword?.addEventListener('click', () => {
@@ -185,7 +187,7 @@
             }
         });
 
-        document.getElementById('authForm').addEventListener('submit', function(e) {
+        document.getElementById('authForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             const name = nameInput.value.trim();
             const email = emailInput.value.trim();
@@ -208,7 +210,30 @@
             }
 
             const displayName = name || email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-            completeAuth(displayName, email);
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = isLogin ? 'Signing in...' : 'Creating account...';
+
+            try {
+                const endpoint = isLogin ? '/auth/login' : '/auth/signup';
+                const payload = isLogin
+                    ? { email, password }
+                    : { name, email, password, plan: 'free' };
+
+                const data = await window.CodazcState.apiFetch(endpoint, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                completeAuth(data.user || { name: displayName, email, plan: 'free' });
+            } catch (err) {
+                if (err.isHttp) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = isLogin ? 'Enter Workspace' : 'Create Account';
+                    showFeedback(err.message || 'Authentication failed.');
+                    return;
+                }
+                // Graceful offline fallback if backend server is not running
+                completeAuth({ name: displayName, email, plan: 'free' });
+            }
         });
     </script>
 </body>
